@@ -1,1 +1,1165 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BioEstudo | Citologia, Histologia e Fisiologia</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+              900: '#134e4a',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s ease-out;
+    }
+    .accordion-content.open {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+    .rotate-icon {
+      transition: transform 0.25s ease;
+    }
+    .rotate-icon.open {
+      transform: rotate(180deg);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-800">
+
+  <!-- Cabeçalho Fixo -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-teal-600 text-white flex items-center justify-center shadow-sm">
+          <!-- Ícone DNA / Célula SVG -->
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 leading-tight">BioEstudo</h1>
+          <p class="text-[11px] sm:text-xs text-slate-500 font-medium">Citologia, Histologia & Fisiologia</p>
+        </div>
+      </div>
+
+      <!-- Navegação Principal (Abas) -->
+      <nav class="flex bg-slate-100 p-1 rounded-xl border border-slate-200/80" aria-label="Navegação principal">
+        <button id="tab-guia" onclick="switchTab('guia')"
+          class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-teal-700 shadow-sm">
+          Guia de Estudo
+        </button>
+        <button id="tab-quiz" onclick="switchTab('quiz')"
+          class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900">
+          Quiz Interativo
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-5 sm:py-7">
+
+    <!-- ==================== ABA 1: GUIA DE ESTUDO ==================== -->
+    <section id="view-guia" class="animate-fade space-y-4">
+      <!-- Banner Introdutório + Controles -->
+      <div class="bg-gradient-to-br from-teal-600 to-emerald-700 rounded-2xl p-5 text-white shadow-md">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="inline-block text-[11px] font-bold uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-full mb-1.5">
+              Resumo Baseado nas Anotações
+            </span>
+            <h2 class="text-lg sm:text-xl font-bold leading-snug">Conteúdo Revisado e Estruturado</h2>
+            <p class="text-xs sm:text-sm text-teal-50 mt-1">
+              Toque nos módulos abaixo para expandir os conceitos-chave, siglas corrigidas e mecanismos fisiológicos.
+            </p>
+          </div>
+          <div class="flex gap-2 shrink-0">
+            <button onclick="toggleAllCards(true)" class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-semibold transition">
+              Expandir Tudo
+            </button>
+            <button onclick="toggleAllCards(false)" class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-semibold transition">
+              Recolher
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Campo de Busca Rápida no Guia -->
+      <div class="relative">
+        <input type="text" id="search-guide" oninput="filterGuide()"
+          placeholder="Buscar conceito (ex: colesterol, Na+/K+, micróglia, hematose...)"
+          class="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 shadow-sm" />
+        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+        </svg>
+      </div>
+
+      <!-- Container dos Cartões de Estudo -->
+      <div id="guide-container" class="space-y-3"></div>
+
+      <!-- Chamada para o Quiz ao final do guia -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-sm mt-6">
+        <div>
+          <h3 class="font-bold text-slate-900 text-sm sm:text-base">Pronto para testar seus conhecimentos?</h3>
+          <p class="text-xs text-slate-500">Resolva 20 questões comentadas com embaralhamento automático.</p>
+        </div>
+        <button onclick="switchTab('quiz')"
+          class="w-full sm:w-auto px-5 py-2.5 bg-teal-600 hover:bg-teal-700 text-white font-semibold text-sm rounded-xl shadow-sm transition">
+          Iniciar Quiz Agora →
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== ABA 2: QUIZ INTERATIVO ==================== -->
+    <section id="view-quiz" class="hidden animate-fade space-y-4">
+
+      <!-- Painel Superior do Quiz (Filtro + Áudio + Placar) -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex-1 min-w-[200px]">
+            <label for="topic-filter" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">
+              Filtrar por Tema
+            </label>
+            <select id="topic-filter" onchange="startQuiz()"
+              class="w-full bg-slate-50 border border-slate-200 text-slate-800 text-xs sm:text-sm font-semibold rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-500">
+              <option value="ALL">Todos os Temas (Completo)</option>
+              <option value="Membrana e Transporte">Membrana Plasmática & Bomba Na⁺/K⁺</option>
+              <option value="Sangue e Imunidade">Células de Defesa, Alergia & Hemácias</option>
+              <option value="Tecido Nervoso">Tecido Nervoso, Glia & SNA</option>
+              <option value="Cardiovascular e Respiratório">Coração, Circulação & Respiração</option>
+            </select>
+          </div>
+
+          <div class="flex items-center gap-2 self-end">
+            <!-- Toggle Leitura em Voz Alta (Web Speech API) -->
+            <button id="btn-tts" onclick="toggleTTS()" title="Ativar/Desativar leitura em voz alta (pt-BR)"
+              class="flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition">
+              <span id="tts-icon">🔇</span>
+              <span id="tts-label">Voz: Off</span>
+            </button>
+
+            <button onclick="startQuiz()" title="Reiniciar e embaralhar questões"
+              class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition">
+              ↻ Embaralhar
+            </button>
+          </div>
+        </div>
+
+        <!-- Barra de Progresso e Placar em Tempo Real -->
+        <div class="pt-1">
+          <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+            <span id="quiz-progress-text" class="text-slate-600">Questão 1 de 20</span>
+            <div class="flex items-center gap-3">
+              <span class="text-emerald-600">✓ Acertos: <strong id="score-correct">0</strong></span>
+              <span class="text-rose-600">✕ Erros: <strong id="score-wrong">0</strong></span>
+            </div>
+          </div>
+          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+            <div id="quiz-progress-bar" class="h-full bg-teal-600 transition-all duration-300 rounded-full" style="width: 5%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cartão da Questão Ativa -->
+      <div id="quiz-card" class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
+        <div class="flex items-center justify-between gap-2">
+          <span id="question-badge" class="inline-block text-[11px] font-bold uppercase tracking-wider bg-teal-50 text-teal-700 border border-teal-200 px-2.5 py-1 rounded-lg">
+            Tema
+          </span>
+          <button onclick="speakCurrentQuestion()" id="btn-speak-now"
+            class="text-xs font-semibold text-teal-700 hover:text-teal-800 flex items-center gap-1 px-2.5 py-1 rounded-lg bg-teal-50/70 hover:bg-teal-100 transition">
+            🔊 Ouvir Questão
+          </button>
+        </div>
+
+        <h3 id="question-text" class="text-base sm:text-lg font-bold text-slate-900 leading-snug">
+          Carregando questão...
+        </h3>
+
+        <!-- Lista de Alternativas -->
+        <div id="options-container" class="space-y-2.5"></div>
+
+        <!-- Caixa de Feedback Instantâneo -->
+        <div id="feedback-box" class="hidden rounded-xl p-4 border text-sm animate-fade">
+          <div class="flex items-start gap-2.5">
+            <span id="feedback-icon" class="text-lg leading-none mt-0.5">💡</span>
+            <div class="space-y-1">
+              <p id="feedback-title" class="font-bold"></p>
+              <p id="feedback-explanation" class="text-slate-700 leading-relaxed text-xs sm:text-sm"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Botão Próxima Questão -->
+        <div id="next-btn-wrapper" class="hidden pt-1 flex justify-end">
+          <button onclick="nextQuestion()"
+            class="w-full sm:w-auto px-6 py-3 bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm rounded-xl shadow-sm transition">
+            Próxima Questão →
+          </button>
+        </div>
+      </div>
+
+      <!-- Tela de Resultado Final (Oculta até concluir) -->
+      <div id="quiz-result" class="hidden bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 text-center shadow-sm space-y-5 animate-fade">
+        <div id="result-emoji" class="w-16 h-16 mx-auto rounded-2xl bg-teal-50 text-3xl flex items-center justify-center border border-teal-200">
+          🏆
+        </div>
+        <div>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">Quiz Concluído!</h3>
+          <p id="result-subtitle" class="text-sm text-slate-500 mt-1">Confira seu desempenho geral abaixo.</p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 max-w-md mx-auto">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+            <span class="block text-[11px] font-bold text-slate-400 uppercase">Acertos</span>
+            <span id="final-correct" class="text-xl font-extrabold text-emerald-600">0</span>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+            <span class="block text-[11px] font-bold text-slate-400 uppercase">Erros</span>
+            <span id="final-wrong" class="text-xl font-extrabold text-rose-600">0</span>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+            <span class="block text-[11px] font-bold text-slate-400 uppercase">Aproveit.</span>
+            <span id="final-percent" class="text-xl font-extrabold text-teal-700">0%</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row justify-center gap-3 pt-2">
+          <button onclick="startQuiz()"
+            class="px-6 py-3 bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm rounded-xl shadow-sm transition">
+            ↻ Refazer Quiz (Nova Ordem)
+          </button>
+          <button onclick="switchTab('guia')"
+            class="px-6 py-3 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm rounded-xl transition">
+            Revisar Guia de Estudo
+          </button>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Rodapé Discreto -->
+  <footer class="border-t border-slate-200 bg-white py-4 px-4 text-center text-xs text-slate-400">
+    BioEstudo • Material interativo elaborado a partir das anotações de aula.
+  </footer>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // 1. DADOS DO GUIA DE ESTUDO (FIÉIS ÀS ANOTAÇÕES + CORREÇÕES DE SIGLAS)
+    // =========================================================================
+    const studyModules = [
+      {
+        id: 'membrana',
+        category: 'Citologia • Imagem 1',
+        title: 'Membrana Plasmática e Papel do Colesterol',
+        badgeColor: 'bg-sky-50 text-sky-700 border-sky-200',
+        summary: 'Estrutura em bicamada fosfolipídica (Modelo Mosaico Fluido), regulação da fluidez pelo colesterol e mecanismos de transporte.',
+        content: `
+          <div class="space-y-3 text-sm text-slate-700 leading-relaxed">
+            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200/80">
+              <h4 class="font-bold text-slate-900 mb-1">1. Estrutura da Membrana (Modelo Mosaico Fluido)</h4>
+              <p>Composta por uma <strong>bicamada fosfolipídica</strong> anfipática (cabeças hidrofílicas voltadas para fora/dentro e caudas hidrofóbicas no interior), associada a <strong>proteínas</strong> (integrais e periféricas), <strong>glicídios</strong> (glicocálix) e <strong>colesterol</strong> (exclusivo de células animais).</p>
+            </div>
+            <div class="p-3 bg-amber-50/70 rounded-xl border border-amber-200/80">
+              <h4 class="font-bold text-amber-900 mb-1">2. Papel do Colesterol na Bicamada</h4>
+              <p>O colesterol atua como um <strong>tampão de fluidez</strong>, modulando a estabilidade mecânica da membrana conforme a temperatura:</p>
+              <ul class="list-disc pl-5 mt-1 space-y-1 text-xs sm:text-sm">
+                <li><strong>Em altas temperaturas:</strong> restringe o movimento excessivo dos fosfolipídios, reduzindo a fluidez e evitando que a membrana se torne líquida demais.</li>
+                <li><strong>Em baixas temperaturas:</strong> impede o empacotamento rígido das caudas lipídicas, mantendo a fluidez e evitando a solidificação.</li>
+              </ul>
+            </div>
+            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200/80">
+              <h4 class="font-bold text-slate-900 mb-1">3. Mecanismos de Transporte</h4>
+              <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm">
+                <li><strong>Transporte Passivo (sem gasto de ATP):</strong> ocorre a favor do gradiente de concentração (do meio mais concentrado para o menos concentrado). Inclui <em>difusão simples</em> (gases como O₂ e CO₂), <em>difusão facilitada</em> (via proteínas canais ou carreadoras) e <em>osmose</em> (passagem de água).</li>
+                <li><strong>Transporte Ativo (com gasto de ATP):</strong> ocorre contra o gradiente de concentração, mediado por bombas proteicas (ex.: Bomba de Na⁺/K⁺).</li>
+              </ul>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'bomba-na-k',
+        category: 'Citologia & Fisiologia • Imagem 1',
+        title: 'Bomba de Sódio e Potássio (Na⁺/K⁺ ATPase)',
+        badgeColor: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+        summary: 'Transporte ativo primário com hidrólise de ATP: 3 íons Na⁺ para fora e 2 íons K⁺ para dentro.',
+        content: `
+          <div class="space-y-3 text-sm text-slate-700 leading-relaxed">
+            <p>Para preservar a diferença de concentração iônica entre o meio intracelular e o extracelular, a célula utiliza uma proteína transmembrana enzimática (<strong>Na⁺/K⁺ ATPase</strong>) que hidrolisa <strong>ATP</strong>.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="p-3 rounded-xl bg-rose-50 border border-rose-200">
+                <span class="text-xs font-extrabold uppercase text-rose-700">Efluxo (Para Fora)</span>
+                <p class="text-base font-bold text-rose-950 mt-0.5">3 íons de Sódio (3 Na⁺)</p>
+                <p class="text-xs text-rose-800 mt-0.5">Mantém o Na⁺ mais concentrado no meio extracelular.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+                <span class="text-xs font-extrabold uppercase text-emerald-700">Influxo (Para Dentro)</span>
+                <p class="text-base font-bold text-emerald-950 mt-0.5">2 íons de Potássio (2 K⁺)</p>
+                <p class="text-xs text-emerald-800 mt-0.5">Mantém o K⁺ mais concentrado no meio intracelular.</p>
+              </div>
+            </div>
+            <p class="text-xs sm:text-sm bg-slate-50 p-3 rounded-xl border border-slate-200">
+              <strong>Importância fisiológica:</strong> Como saem 3 cargas positivas e entram apenas 2 por ciclo, a bomba é <em>eletrogênica</em>, ajudando a manter o <strong>potencial de repouso</strong> da membrana (essencial para impulsos nervosos e contração muscular) e o equilíbrio osmótico celular.
+            </p>
+          </div>
+        `
+      },
+      {
+        id: 'leucocitos-alergia',
+        category: 'Histologia do Sangue • Imagem 1',
+        title: 'Células de Defesa (Leucócitos) e Reação Alérgica',
+        badgeColor: 'bg-rose-50 text-rose-700 border-rose-200',
+        summary: 'Neutrófilos contra bactérias, classificação corrigida (Granulócitos BEN e Agranulócitos LM) e basófilos na alergia.',
+        content: `
+          <div class="space-y-3 text-sm text-slate-700 leading-relaxed">
+            <div class="p-3 bg-teal-50/80 rounded-xl border border-teal-200">
+              <h4 class="font-bold text-teal-950 mb-1">Clarificação das Anotações (Granulócitos vs. Agranulócitos)</h4>
+              <p class="text-xs sm:text-sm text-teal-900">Nas anotações constavam siglas abreviadas com leitura incerta. A classificação histológica exata dos glóbulos brancos (leucócitos) é:</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-2">
+                <div class="bg-white p-3 rounded-lg border border-teal-200">
+                  <span class="text-xs font-extrabold text-teal-700 uppercase">Granulócitos (Mnemônico: BEN)</span>
+                  <ul class="list-disc pl-4 mt-1 text-xs sm:text-sm space-y-0.5">
+                    <li><strong>B</strong>asófilos</li>
+                    <li><strong>E</strong>osinófilos</li>
+                    <li><strong>N</strong>eutrófilos</li>
+                  </ul>
+                  <p class="text-[11px] text-slate-500 mt-1">Possuem grânulos específicos no citoplasma e núcleo lobulado.</p>
+                </div>
+                <div class="bg-white p-3 rounded-lg border border-teal-200">
+                  <span class="text-xs font-extrabold text-teal-700 uppercase">Agranulócitos (Mnemônico: LM)</span>
+                  <ul class="list-disc pl-4 mt-1 text-xs sm:text-sm space-y-0.5">
+                    <li><strong>L</strong>infócitos (B, T e NK)</li>
+                    <li><strong>M</strong>onócitos (originam macrófagos nos tecidos)</li>
+                  </ul>
+                  <p class="text-[11px] text-slate-500 mt-1">Sem grânulos específicos; núcleo esférico ou reniforme.</p>
+                </div>
+              </div>
+            </div>
+            <ul class="space-y-2 text-xs sm:text-sm">
+              <li class="p-2.5 bg-slate-50 rounded-xl border border-slate-200">
+                <strong>Contra infecção bacteriana (Neutrófilos):</strong> São os leucócitos mais abundantes do sangue e a primeira linha de defesa rápida, atuando por <em>fagocitose</em> de bactérias (formam o pus).
+              </li>
+              <li class="p-2.5 bg-slate-50 rounded-xl border border-slate-200">
+                <strong>Reação Alérgica (Basófilos):</strong> Durante reações alérgicas e inflamatórias, os <strong>basófilos</strong> (no sangue, análogos aos mastócitos nos tecidos) liberam mediadores inflamatórios, destacando-se a <strong>histamina</strong> (vasodilatação e aumento da permeabilidade vascular) e a <strong>heparina</strong> (anticoagulante).
+              </li>
+            </ul>
+          </div>
+        `
+      },
+      {
+        id: 'hemacias',
+        category: 'Histologia & Hematologia • Imagem 1',
+        title: 'Formação e Maturação das Hemácias (Hematopoiese)',
+        badgeColor: 'bg-red-50 text-red-700 border-red-200',
+        summary: 'Hematopoiese (eritropoiese) na medula óssea vermelha, perda do núcleo e das organelas na maturação.',
+        content: `
+          <div class="space-y-3 text-sm text-slate-700 leading-relaxed">
+            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+              <h4 class="font-bold text-slate-900 mb-1">Qual evento transforma células-tronco em hemácias?</h4>
+              <p>A <strong>Hematopoiese</strong> (mais especificamente a linhagem da <strong>Eritropoiese</strong>), que ocorre na <strong>medula óssea vermelha</strong> a partir de células-tronco hematopoiéticas multipotentes, estimuladas pelo hormônio <em>eritropoietina</em>.</p>
+            </div>
+            <div class="p-3 bg-red-50/70 rounded-xl border border-red-200">
+              <h4 class="font-bold text-red-950 mb-1">Modificações Morfológicas da Hemácia Madura (Eritrócito)</h4>
+              <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-red-950">
+                <li><strong>Eliminação do núcleo:</strong> nos mamíferos, a hemácia expulsa seu núcleo durante a maturação (tornando-se <em>anucleada</em>).</li>
+                <li><strong>Perda das organelas:</strong> perde mitocôndrias, ribossomos e retículo endoplasmático (não consome o O₂ que transporta; gera energia por glicólise anaeróbia).</li>
+                <li><strong>Formato disco bicôncavo:</strong> maximiza a área de superfície para difusão gasosa e facilita a passagem pelos capilares estreitos, comportando milhões de moléculas de <strong>hemoglobina</strong>.</li>
+              </ul>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'tecido-nervoso-glia',
+        category: 'Histologia do Tecido Nervoso • Imagem 2',
+        title: 'Micróglia e Células da Glia (Neuróglia)',
+        badgeColor: 'bg-purple-50 text-purple-700 border-purple-200',
+        summary: 'Fagocitose pela micróglia após lesão no SNC; mielinização por oligodendrócitos (SNC) e células de Schwann (SNP).',
+        content: `
+          <div class="space-y-3 text-sm text-slate-700 leading-relaxed">
+            <div class="p-3 bg-purple-50 rounded-xl border border-purple-200">
+              <h4 class="font-bold text-purple-950 mb-1">Pergunta-chave das anotações: Vigilância e Fagocitose no SNC</h4>
+              <p class="text-xs sm:text-sm text-purple-900">Após uma lesão no Sistema Nervoso Central (SNC), a célula ativada para vigilância imunológica e remoção de resíduos celulares por fagocitose é a <strong>Micróglia</strong> (macrófago residente do SNC, de origem mesodérmica/monocítica).</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+              <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                <h5 class="font-bold text-slate-900">Oligodendrócitos</h5>
+                <p class="mt-1">Produzem a <strong>bainha de mielina no SNC</strong> (encéfalo e medula espinal). Um único oligodendrócito pode mielinizar vários axônios simultaneamente.</p>
+              </div>
+              <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                <h5 class="font-bold text-slate-900">Células de Schwann</h5>
+                <p class="mt-1">Produzem a <strong>bainha de mielina no SNP</strong> (nervos periféricos). Cada célula de Schwann envolve um único segmento de um axônio.</p>
+              </div>
+              <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                <h5 class="font-bold text-slate-900">Astrócitos</h5>
+                <p class="mt-1">Sustentação física e metabólica dos neurônios, regulação iônica e formação da <strong>barreira hematoencefálica</strong>.</p>
+              </div>
+              <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                <h5 class="font-bold text-slate-900">Células Ependimárias</h5>
+                <p class="mt-1">Revestem os ventrículos cerebrais e o canal central da medula, participando da produção e circulação do <strong>líquor (LCR)</strong>.</p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'sna',
+        category: 'Fisiologia • Conteúdos para Estudar (1)',
+        title: 'Sistema Nervoso Autônomo: Simpático vs. Parassimpático',
+        badgeColor: 'bg-amber-50 text-amber-800 border-amber-200',
+        summary: 'Controle involuntário visceral: Simpático ("luta ou fuga") e Parassimpático ("repouso e digestão").',
+        content: `
+          <div class="space-y-3 text-sm text-slate-700 leading-relaxed">
+            <p>O Sistema Nervoso Autônomo (SNA) regula funções viscerais involuntárias de forma antagônica e complementar:</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+              <div class="p-3.5 rounded-xl bg-orange-50 border border-orange-200">
+                <h4 class="font-extrabold text-orange-900">SNS — Simpático ("Luta ou Fuga")</h4>
+                <ul class="list-disc pl-4 mt-1.5 space-y-1 text-orange-950">
+                  <li><strong>Origem:</strong> Toracolombar.</li>
+                  <li><strong>Neurotransmissor pós-ganglionar:</strong> Noradrenalina (adrenérgico).</li>
+                  <li><strong>Efeitos:</strong> Taquicardia (aumenta batimentos), broncodilatação, midríase (dilata pupila), inibe digestão e libera glicose.</li>
+                </ul>
+              </div>
+              <div class="p-3.5 rounded-xl bg-cyan-50 border border-cyan-200">
+                <h4 class="font-extrabold text-cyan-900">SNP — Parassimpático ("Repouso e Digestão")</h4>
+                <ul class="list-disc pl-4 mt-1.5 space-y-1 text-cyan-950">
+                  <li><strong>Origem:</strong> Craniossacral (destaque para o Nervo Vago - X).</li>
+                  <li><strong>Neurotransmissor pós-ganglionar:</strong> Acetilcolina (colinérgico).</li>
+                  <li><strong>Efeitos:</strong> Bradicardia (reduz batimentos), broncoconstrição, miose (contrai pupila) e estimula peristaltismo e secreções digestivas.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'coracao-circulacao',
+        category: 'Anatomia e Fisiologia • Conteúdos (2, 3 e 4)',
+        title: 'Estrutura do Coração e Circulação Sanguínea Completa',
+        badgeColor: 'bg-rose-50 text-rose-800 border-rose-200',
+        summary: '4 câmaras cardíacas, valvas atrioventriculares e semilunares, pequena circulação (pulmonar) e grande circulação (sistêmica).',
+        content: `
+          <div class="space-y-3 text-sm text-slate-700 leading-relaxed">
+            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+              <h4 class="font-bold text-slate-900 mb-1">1. Estrutura Completa do Coração</h4>
+              <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm">
+                <li><strong>4 Câmaras:</strong> 2 Átrios superiores (recebem sangue) e 2 Ventrículos inferiores (bombeiam sangue). O lado direito conduz <em>sangue venoso</em> (rico em CO₂); o lado esquerdo conduz <em>sangue arterial</em> (rico em O₂), sem mistura entre eles.</li>
+                <li><strong>Valvas Cardíacas (impedem refluxo):</strong>
+                  <br>• <em>Valva Tricúspide:</em> entre Átrio Direito e Ventrículo Direito.
+                  <br>• <em>Valva Bicúspide (Mitral):</em> entre Átrio Esquerdo e Ventrículo Esquerdo.
+                  <br>• <em>Valvas Semilunares:</em> Valva Pulmonar (saída do VD) e Valva Aórtica (saída do VE).</li>
+                <li><strong>Camadas da parede:</strong> Endocárdio (interna), Miocárdio (músculo estriado cardíaco, mais espesso no VE) e Epicárdio/Pericárdio (externa).</li>
+              </ul>
+            </div>
+            <div class="p-3 bg-rose-50/70 rounded-xl border border-rose-200">
+              <h4 class="font-bold text-rose-950 mb-1">2. Circulação Sanguínea Completa (Dupla e Fechada)</h4>
+              <ol class="list-decimal pl-5 space-y-1.5 text-xs sm:text-sm text-rose-950">
+                <li><strong>Pequena Circulação (Pulmonar):</strong> Ventrículo Direito → Artéria Pulmonar (sangue venoso) → Pulmões (hematose) → Veias Pulmonares (sangue arterial) → Átrio Esquerdo.</li>
+                <li><strong>Grande Circulação (Sistêmica):</strong> Ventrículo Esquerdo → Artéria Aorta (sangue arterial) → Tecidos do corpo (trocas metabólicas) → Veias Cavas Superior e Inferior (sangue venoso) → Átrio Direito.</li>
+              </ol>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'respiracao-hematose',
+        category: 'Fisiologia Respiratória • Conteúdos (5, 6 e 7)',
+        title: 'Alvéolo Pulmonar, Hematose e Mecânica da Respiração',
+        badgeColor: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+        summary: 'Estrutura dos alvéolos, troca gasosa por difusão simples (hematose) e movimentos do diafragma e músculos intercostais.',
+        content: `
+          <div class="space-y-3 text-sm text-slate-700 leading-relaxed">
+            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+              <h4 class="font-bold text-slate-900 mb-1">1. Alvéolo Pulmonar e Processo de Hematose</h4>
+              <p class="text-xs sm:text-sm">Os <strong>alvéolos pulmonares</strong> são pequenas bolsas de parede extremamente fina (epitélio simples pavimentoso: pneumócitos tipo I) envolvidas por uma densa rede de <strong>capilares sanguíneos</strong>. Pneumócitos tipo II produzem o <em>surfactante</em>, que evita o colabamento alveolar.</p>
+              <p class="text-xs sm:text-sm mt-1.5"><strong>Hematose:</strong> É a troca gasosa entre o ar alveolar e o sangue dos capilares, ocorrendo por <strong>difusão simples</strong> (a favor do gradiente de pressão parcial): o <strong>O₂</strong> passa do alvéolo para o sangue, e o <strong>CO₂</strong> passa do sangue para o alvéolo.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+              <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+                <h5 class="font-bold text-emerald-950">Inspiração (Processo Ativo)</h5>
+                <ul class="list-disc pl-4 mt-1 space-y-1 text-emerald-900">
+                  <li><strong>Contração</strong> do diafragma (ele abaixa/achata) e dos músculos intercostais externos (elevam as costelas).</li>
+                  <li>Aumenta o volume da caixa torácica → <strong>diminui a pressão intrapulmonar</strong> (fica menor que a atmosférica) → o ar entra.</li>
+                </ul>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-100 border border-slate-200">
+                <h5 class="font-bold text-slate-900">Expiração (Passiva no Repouso)</h5>
+                <ul class="list-disc pl-4 mt-1 space-y-1 text-slate-700">
+                  <li><strong>Relaxamento</strong> do diafragma (ele sobe em cúpula) e dos intercostais externos.</li>
+                  <li>Diminui o volume da caixa torácica → <strong>aumenta a pressão intrapulmonar</strong> (maior que a atmosférica) → o ar sai.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    // =========================================================================
+    // 2. BANCO DE QUESTÕES DO QUIZ (20 QUESTÕES COMPLETAS BASEADAS NAS ANOTAÇÕES)
+    // =========================================================================
+    const questionBank = [
+      // --- Membrana e Bomba Na+/K+ ---
+      {
+        topic: 'Membrana e Transporte',
+        question: 'Qual é o papel principal do colesterol inserido na bicamada lipídica da membrana plasmática das células animais?',
+        options: [
+          'Regular a fluidez e a estabilidade mecânica da membrana frente às variações de temperatura.',
+          'Realizar o transporte ativo de íons sódio e potássio contra o gradiente.',
+          'Atuar como receptor específico para a liberação de histamina durante alergias.',
+          'Promover a expulsão do núcleo durante a maturação das hemácias.'
+        ],
+        answer: 0,
+        explanation: 'O colesterol funciona como um modulador (tampão) de fluidez: em altas temperaturas reduz a movimentação excessiva dos fosfolipídios e, em baixas temperaturas, impede que a membrana se solidifique.'
+      },
+      {
+        topic: 'Membrana e Transporte',
+        question: 'Sobre o funcionamento da Bomba de Sódio e Potássio (Na⁺/K⁺ ATPase), assinale a alternativa correta:',
+        options: [
+          'Bombeia 3 íons de sódio (Na⁺) para fora da célula e 2 íons de potássio (K⁺) para dentro, com hidrólise de ATP.',
+          'Bombeia 2 íons de sódio (Na⁺) para fora e 3 íons de potássio (K⁺) para dentro, sem gasto de energia.',
+          'Transporta 3 íons Na⁺ para dentro e 2 íons K⁺ para fora por difusão facilitada.',
+          'Iguala as concentrações de Na⁺ e K⁺ entre os meios intracelular e extracelular por osmose.'
+        ],
+        answer: 0,
+        explanation: 'A bomba de Na⁺/K⁺ realiza transporte ativo primário (hidrolisando ATP) para manter o gradiente eletroquímico: expulsa 3 Na⁺ e internaliza 2 K⁺ a cada ciclo.'
+      },
+      {
+        topic: 'Membrana e Transporte',
+        question: 'Como é denominado o modelo estrutural atualmente aceito para a membrana plasmática, caracterizado por uma bicamada lipídica dinâmica com proteínas inseridas?',
+        options: [
+          'Modelo do Mosaico Fluido.',
+          'Modelo de Parede Celulósica Rígida.',
+          'Modelo da Camada Única Proteica.',
+          'Modelo de Cristalização Lipídica.'
+        ],
+        answer: 0,
+        explanation: 'Proposto por Singer e Nicolson, o Modelo do Mosaico Fluido descreve a membrana como uma bicamada fluida de fosfolipídios onde proteínas e colesterol se movimentam lateralmente.'
+      },
+      {
+        topic: 'Membrana e Transporte',
+        question: 'Qual mecanismo de transporte permite a passagem direta de gases respiratórios (O₂ e CO₂) através da bicamada lipídica sem gasto de ATP?',
+        options: [
+          'Difusão simples (transporte passivo).',
+          'Transporte ativo primário via ATPase.',
+          'Fagocitose mediada por receptores.',
+          'Exocitose vesicular.'
+        ],
+        answer: 0,
+        explanation: 'Moléculas pequenas e apolares como O₂ e CO₂ atravessam a bicamada lipídica diretamente a favor de seu gradiente de concentração por difusão simples, sem gasto de energia.'
+      },
+
+      // --- Sangue, Imunidade, Alergia e Hemácias ---
+      {
+        topic: 'Sangue e Imunidade',
+        question: 'Qual leucócito atua como primeira linha de defesa rápida contra infecções bacterianas, realizando intensa fagocitose?',
+        options: [
+          'Neutrófilo.',
+          'Basófilo.',
+          'Hemácia.',
+          'Oligodendrócito.'
+        ],
+        answer: 0,
+        explanation: 'Os neutrófilos são os leucócitos granulócitos mais abundantes e os primeiros a migrar para o foco de infecção bacteriana para fagocitar os microrganismos.'
+      },
+      {
+        topic: 'Sangue e Imunidade',
+        question: 'Durante uma reação alérgica, ocorre a liberação de mediadores inflamatórios, incluindo a histamina. Qual célula sanguínea é diretamente responsável por essa resposta?',
+        options: [
+          'Basófilo.',
+          'Neutrófilo.',
+          'Eritrócito.',
+          'Micróglia.'
+        ],
+        answer: 0,
+        explanation: 'Os basófilos (no sangue) contêm grânulos ricos em histamina e heparina, liberando-os durante reações de hipersensibilidade/alergia.'
+      },
+      {
+        topic: 'Sangue e Imunidade',
+        question: 'Na classificação histológica dos leucócitos, quais células pertencem ao grupo dos AGRANULÓCITOS e dos GRANULÓCITOS, respectivamente?',
+        options: [
+          'Agranulócitos: Linfócitos e Monócitos | Granulócitos: Basófilos, Eosinófilos e Neutrófilos.',
+          'Agranulócitos: Neutrófilos e Basófilos | Granulócitos: Linfócitos e Monócitos.',
+          'Agranulócitos: Hemácias e Plaquetas | Granulócitos: Micróglia e Astrócitos.',
+          'Agranulócitos: Eosinófilos e Monócitos | Granulócitos: Linfócitos e Basófilos.'
+        ],
+        answer: 0,
+        explanation: 'Para lembrar facilmente: Granulócitos = BEN (Basófilos, Eosinófilos, Neutrófilos); Agranulócitos = LM (Linfócitos e Monócitos).'
+      },
+      {
+        topic: 'Sangue e Imunidade',
+        question: 'Qual é o processo fisiológico que ocorre na medula óssea vermelha e transforma células-tronco precursoras em hemácias maduras?',
+        options: [
+          'Hematopoiese (especificamente a eritropoiese).',
+          'Hematose alveolar.',
+          'Mielinização sináptica.',
+          'Hidrólise de ATP.'
+        ],
+        answer: 0,
+        explanation: 'A hematopoiese é o processo contínuo de formação, desenvolvimento e maturação dos elementos figurados do sangue (incluindo as hemácias) na medula óssea vermelha.'
+      },
+      {
+        topic: 'Sangue e Imunidade',
+        question: 'Sobre as modificações morfológicas sofridas pela hemácia humana durante sua maturação, é correto afirmar que ela:',
+        options: [
+          'Elimina seu núcleo e perde suas organelas, tornando-se uma célula anucleada e bicôncava.',
+          'Multiplica suas mitocôndrias e aumenta o volume do núcleo para armazenar mais oxigênio.',
+          'Desenvolve grânulos de histamina e emite pseudópodes para fagocitar bactérias.',
+          'Adquire bainha de mielina para acelerar o transporte de gases no plasma.'
+        ],
+        answer: 0,
+        explanation: 'Durante a maturação, o eritroblasto expulsa o núcleo e degrada suas organelas, abrindo espaço interno máximo para a hemoglobina transportar O₂ com alta eficiência.'
+      },
+
+      // --- Tecido Nervoso, Glia e SNA ---
+      {
+        topic: 'Tecido Nervoso',
+        question: 'Após uma lesão no tecido nervoso central (SNC), ocorre ativação de células responsáveis pela vigilância imunológica e remoção de resíduos celulares por fagocitose. Qual tipo celular desempenha essa função?',
+        options: [
+          'Micróglia.',
+          'Oligodendrócito.',
+          'Célula de Schwann.',
+          'Basófilo.'
+        ],
+        answer: 0,
+        explanation: 'A micróglia representa o sistema fagocitário mononuclear residente no SNC, atuando na defesa imunológica e limpeza de restos celulares após lesões.'
+      },
+      {
+        topic: 'Tecido Nervoso',
+        question: 'Qual é a diferença fundamental entre os oligodendrócitos e as células de Schwann?',
+        options: [
+          'Oligodendrócitos formam a bainha de mielina no SNC; células de Schwann formam a bainha de mielina no SNP.',
+          'Oligodendrócitos fazem fagocitose no SNP; células de Schwann produzem líquor no SNC.',
+          'Oligodendrócitos atuam apenas no coração; células de Schwann atuam apenas nos alvéolos.',
+          'Ambos são leucócitos agranulócitos que atuam na coagulação sanguínea.'
+        ],
+        answer: 0,
+        explanation: 'Ambas as células produzem a bainha de mielina isolante que acelera o impulso nervoso (condução saltatória), mas os oligodendrócitos atuam no SNC e as células de Schwann no SNP.'
+      },
+      {
+        topic: 'Tecido Nervoso',
+        question: 'Em uma situação de estresse agudo ("luta ou fuga"), qual divisão do Sistema Nervoso Autônomo é ativada e quais efeitos ela promove?',
+        options: [
+          'Sistema Nervoso Simpático: aumenta a frequência cardíaca, promove broncodilatação e dilata as pupilas.',
+          'Sistema Nervoso Parassimpático: reduz os batimentos cardíacos e estimula intensamente a digestão.',
+          'Sistema Nervoso Simpático: causa bradicardia e constrição dos brônquios via acetilcolina.',
+          'Sistema Nervoso Parassimpático: libera noradrenalina para paralisar o peristaltismo intestinal.'
+        ],
+        answer: 0,
+        explanation: 'O Sistema Nervoso Simpático prepara o organismo para ação ("luta ou fuga"), liberando noradrenalina para elevar os batimentos cardíacos, dilatar brônquios e pupilas.'
+      },
+      {
+        topic: 'Tecido Nervoso',
+        question: 'Qual é o principal neurotransmissor liberado pelas fibras pós-ganglionares do Sistema Nervoso Parassimpático ("repouso e digestão")?',
+        options: [
+          'Acetilcolina.',
+          'Histamina.',
+          'Eritropoietina.',
+          'Hemoglobina.'
+        ],
+        answer: 0,
+        explanation: 'O sistema parassimpático é colinérgico: libera acetilcolina para desacelerar o coração (bradicardia) e estimular as atividades digestivas.'
+      },
+
+      // --- Cardiovascular e Respiratório ---
+      {
+        topic: 'Cardiovascular e Respiratório',
+        question: 'Qual valva cardíaca impede o refluxo de sangue do ventrículo esquerdo para o átrio esquerdo durante a sístole ventricular?',
+        options: [
+          'Valva Bicúspide (ou Mitral).',
+          'Valva Tricúspide.',
+          'Valva Pulmonar.',
+          'Valva da Veia Cava.'
+        ],
+        answer: 0,
+        explanation: 'A valva mitral (bicúspide) separa o átrio esquerdo do ventrículo esquerdo. Já a valva tricúspide separa o átrio direito do ventrículo direito.'
+      },
+      {
+        topic: 'Cardiovascular e Respiratório',
+        question: 'Qual é o trajeto correto da Pequena Circulação (circulação pulmonar)?',
+        options: [
+          'Ventrículo Direito → Artéria Pulmonar → Pulmões (hematose) → Veias Pulmonares → Átrio Esquerdo.',
+          'Ventrículo Esquerdo → Artéria Aorta → Corpo → Veias Cavas → Átrio Direito.',
+          'Átrio Direito → Artéria Aorta → Pulmões → Veias Cavas → Ventrículo Esquerdo.',
+          'Ventrículo Direito → Veias Pulmonares → Pulmões → Artéria Pulmonar → Átrio Direito.'
+        ],
+        answer: 0,
+        explanation: 'Na pequena circulação, o sangue venoso sai do ventrículo direito pela artéria pulmonar até os pulmões, onde é oxigenado, retornando como sangue arterial pelas veias pulmonares ao átrio esquerdo.'
+      },
+      {
+        topic: 'Cardiovascular e Respiratório',
+        question: 'Na Grande Circulação (sistêmica), o sangue arterial rico em oxigênio é bombeado a partir de qual câmara cardíaca e através de qual vaso principal?',
+        options: [
+          'Ventrículo Esquerdo, através da Artéria Aorta.',
+          'Ventrículo Direito, através da Artéria Pulmonar.',
+          'Átrio Esquerdo, através das Veias Pulmonares.',
+          'Átrio Direito, através das Veias Cavas.'
+        ],
+        answer: 0,
+        explanation: 'O ventrículo esquerdo possui a parede muscular (miocárdio) mais espessa para impulsionar o sangue arterial pela artéria aorta para todos os tecidos do corpo.'
+      },
+      {
+        topic: 'Cardiovascular e Respiratório',
+        question: 'O que é o processo de hematose e onde ele ocorre no sistema respiratório humano?',
+        options: [
+          'É a troca gasosa entre O₂ e CO₂ por difusão simples, ocorrendo nos alvéolos pulmonares.',
+          'É a produção de glóbulos brancos e vermelhos, ocorrendo na traqueia e nos brônquios.',
+          'É o bombeamento ativo de oxigênio com gasto de ATP, ocorrendo no diafragma.',
+          'É a contração do miocárdio para enviar sangue venoso à artéria aorta.'
+        ],
+        answer: 0,
+        explanation: 'A hematose ocorre nos alvéolos pulmonares (entre o ar alveolar e os capilares sanguíneos) por difusão simples: o O₂ entra no sangue e o CO₂ sai para ser expirado.'
+      },
+      {
+        topic: 'Cardiovascular e Respiratório',
+        question: 'Sobre a mecânica da respiração durante uma inspiração normal, o que acontece com o diafragma e com a pressão intrapulmonar?',
+        options: [
+          'O diafragma se contrai e abaixa, aumentando o volume torácico e diminuindo a pressão intrapulmonar.',
+          'O diafragma relaxa e sobe, diminuindo o volume torácico e aumentando a pressão intrapulmonar.',
+          'O diafragma permanece imóvel e o ar entra exclusivamente por transporte ativo alveolar.',
+          'Os músculos intercostais relaxam, comprimindo os pulmões para sugar o ar atmosférico.'
+        ],
+        answer: 0,
+        explanation: 'A inspiração é um processo ativo: a contração do diafragma (que desce) e dos intercostais externos expande a caixa torácica, reduzindo a pressão interna em relação à atmosfera e permitindo a entrada de ar.'
+      },
+      {
+        topic: 'Cardiovascular e Respiratório',
+        question: 'Por que os alvéolos pulmonares são altamente eficientes para a realização da hematose?',
+        options: [
+          'Possuem parede epitelial muito delgada, grande área de superfície total e íntimo contato com capilares sanguíneos.',
+          'Possuem várias camadas de cartilagem rígida e espessa camada de queratina.',
+          'Contêm numerosas bombas de sódio e potássio que transportam oxigênio ativamente.',
+          'São revestidos por bainha de mielina produzida por células de Schwann.'
+        ],
+        answer: 0,
+        explanation: 'A extrema finura da membrana respiratória (pneumócitos tipo I + endotélio capilar) aliada à enorme superfície alveolar otimiza a difusão rápida de O₂ e CO₂.'
+      },
+      {
+        topic: 'Cardiovascular e Respiratório',
+        question: 'Durante a expiração tranquila (em repouso), como se comportam os músculos respiratórios?',
+        options: [
+          'O diafragma e os intercostais externos relaxam, reduzindo o volume da caixa torácica e expulsando o ar passivamente.',
+          'O diafragma se contrai vigorosamente para baixo, empurrando o ar para fora dos alvéolos.',
+          'Ocorre contração simultânea das valvas cardíacas para comprimir a traqueia.',
+          'O sistema nervoso simpático bloqueia a difusão de CO₂ nos capilares alveolares.'
+        ],
+        answer: 0,
+        explanation: 'Em repouso, a expiração é passiva: o relaxamento do diafragma (que retorna ao formato de cúpula) e a retração elástica dos pulmões elevam a pressão interna, fazendo o ar sair.'
+      }
+    ];
+
+    // =========================================================================
+    // 3. RENDERIZAÇÃO E INTERATIVIDADE DO GUIA DE ESTUDO
+    // =========================================================================
+    function renderGuide(items = studyModules) {
+      const container = document.getElementById('guide-container');
+      if (!items.length) {
+        container.innerHTML = `
+          <div class="bg-white border border-slate-200 rounded-2xl p-6 text-center text-sm text-slate-500">
+            Nenhum tópico encontrado para a busca informada.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = items.map((mod, idx) => `
+        <article class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden transition hover:border-teal-300">
+          <button type="button" onclick="toggleCard('${mod.id}')"
+            class="w-full text-left p-4 sm:p-5 flex items-start justify-between gap-3 focus:outline-none">
+            <div class="space-y-1.5">
+              <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-md border ${mod.badgeColor}">
+                ${mod.category}
+              </span>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">${mod.title}</h3>
+              <p class="text-xs sm:text-sm text-slate-500">${mod.summary}</p>
+            </div>
+            <div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center shrink-0 mt-1">
+              <svg id="icon-${mod.id}" class="w-4 h-4 text-slate-600 rotate-icon ${idx === 0 ? 'open' : ''}" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </div>
+          </button>
+          <div id="content-${mod.id}" class="accordion-content ${idx === 0 ? 'open' : ''}">
+            <div class="accordion-inner">
+              <div class="px-4 sm:px-5 pb-5 pt-1 border-t border-slate-100">
+                ${mod.content}
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function toggleCard(id) {
+      const content = document.getElementById(`content-${id}`);
+      const icon = document.getElementById(`icon-${id}`);
+      if (!content || !icon) return;
+      content.classList.toggle('open');
+      icon.classList.toggle('open');
+    }
+
+    function toggleAllCards(expand) {
+      studyModules.forEach(mod => {
+        const content = document.getElementById(`content-${mod.id}`);
+        const icon = document.getElementById(`icon-${mod.id}`);
+        if (content && icon) {
+          if (expand) {
+            content.classList.add('open');
+            icon.classList.add('open');
+          } else {
+            content.classList.remove('open');
+            icon.classList.remove('open');
+          }
+        }
+      });
+    }
+
+    function filterGuide() {
+      const term = document.getElementById('search-guide').value.trim().toLowerCase();
+      if (!term) {
+        renderGuide(studyModules);
+        return;
+      }
+      const filtered = studyModules.filter(m =>
+        m.title.toLowerCase().includes(term) ||
+        m.summary.toLowerCase().includes(term) ||
+        m.category.toLowerCase().includes(term) ||
+        m.content.toLowerCase().includes(term)
+      );
+      renderGuide(filtered);
+      toggleAllCards(true);
+    }
+
+    // =========================================================================
+    // 4. LÓGICA DO QUIZ INTERATIVO (EMBARALHAMENTO, BLOQUEIO E WEB SPEECH)
+    // =========================================================================
+    let activeQuestions = [];
+    let currentIdx = 0;
+    let scoreCorrect = 0;
+    let scoreWrong = 0;
+    let answeredCurrent = false;
+    let ttsEnabled = false;
+
+    // Algoritmo Fisher-Yates para embaralhamento real
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startQuiz() {
+      stopSpeech();
+      const selectedTopic = document.getElementById('topic-filter').value;
+      const pool = selectedTopic === 'ALL'
+        ? questionBank
+        : questionBank.filter(q => q.topic === selectedTopic);
+
+      // Embaralha a ordem das questões e também embaralha as alternativas de cada questão
+      activeQuestions = shuffleArray(pool).map(q => {
+        const mappedOptions = q.options.map((text, idx) => ({
+          text,
+          isCorrect: idx === q.answer
+        }));
+        const shuffledOptions = shuffleArray(mappedOptions);
+        return {
+          ...q,
+          shuffledOptions
+        };
+      });
+
+      currentIdx = 0;
+      scoreCorrect = 0;
+      scoreWrong = 0;
+      answeredCurrent = false;
+
+      document.getElementById('quiz-result').classList.add('hidden');
+      document.getElementById('quiz-card').classList.remove('hidden');
+      updateScoreboard();
+      renderQuestion();
+    }
+
+    function updateScoreboard() {
+      const total = activeQuestions.length;
+      const currentNum = Math.min(currentIdx + 1, total);
+      document.getElementById('quiz-progress-text').textContent = `Questão ${currentNum} de ${total}`;
+      document.getElementById('score-correct').textContent = scoreCorrect;
+      document.getElementById('score-wrong').textContent = scoreWrong;
+      const pct = total > 0 ? ((currentIdx) / total) * 100 : 0;
+      document.getElementById('quiz-progress-bar').style.width = `${Math.max(pct, 4)}%`;
+    }
+
+    function renderQuestion() {
+      answeredCurrent = false;
+      const q = activeQuestions[currentIdx];
+      updateScoreboard();
+
+      document.getElementById('question-badge').textContent = q.topic;
+      document.getElementById('question-text').textContent = q.question;
+
+      const feedbackBox = document.getElementById('feedback-box');
+      feedbackBox.classList.add('hidden');
+      document.getElementById('next-btn-wrapper').classList.add('hidden');
+
+      const letters = ['A', 'B', 'C', 'D'];
+      const optionsContainer = document.getElementById('options-container');
+      optionsContainer.innerHTML = q.shuffledOptions.map((opt, idx) => `
+        <button type="button" id="opt-btn-${idx}" onclick="selectOption(${idx})"
+          class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border-2 border-slate-200 bg-white hover:border-teal-400 hover:bg-teal-50/30 transition flex items-start gap-3 focus:outline-none">
+          <span id="opt-letter-${idx}" class="w-7 h-7 rounded-lg bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+            ${letters[idx]}
+          </span>
+          <span class="text-xs sm:text-sm font-medium text-slate-800 leading-snug">${opt.text}</span>
+        </button>
+      `).join('');
+
+      if (ttsEnabled) {
+        speakCurrentQuestion();
+      }
+    }
+
+    function selectOption(selectedIndex) {
+      // Bloqueio imediato após selecionar uma resposta
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+
+      const q = activeQuestions[currentIdx];
+      const chosen = q.shuffledOptions[selectedIndex];
+      const isRight = chosen.isCorrect;
+
+      if (isRight) {
+        scoreCorrect++;
+      } else {
+        scoreWrong++;
+      }
+
+      // Atualiza estilos de todos os botões e bloqueia cliques
+      q.shuffledOptions.forEach((opt, idx) => {
+        const btn = document.getElementById(`opt-btn-${idx}`);
+        const letterBadge = document.getElementById(`opt-letter-${idx}`);
+        btn.disabled = true;
+        btn.classList.remove('hover:border-teal-400', 'hover:bg-teal-50/30');
+        btn.classList.add('cursor-default');
+
+        if (opt.isCorrect) {
+          btn.classList.remove('border-slate-200', 'bg-white');
+          btn.classList.add('border-emerald-500', 'bg-emerald-50');
+          letterBadge.classList.remove('bg-slate-100', 'text-slate-700');
+          letterBadge.classList.add('bg-emerald-600', 'text-white');
+        } else if (idx === selectedIndex && !opt.isCorrect) {
+          btn.classList.remove('border-slate-200', 'bg-white');
+          btn.classList.add('border-rose-500', 'bg-rose-50');
+          letterBadge.classList.remove('bg-slate-100', 'text-slate-700');
+          letterBadge.classList.add('bg-rose-600', 'text-white');
+        } else {
+          btn.classList.add('opacity-60');
+        }
+      });
+
+      // Atualiza placar e barra de progresso
+      document.getElementById('score-correct').textContent = scoreCorrect;
+      document.getElementById('score-wrong').textContent = scoreWrong;
+      const pct = ((currentIdx + 1) / activeQuestions.length) * 100;
+      document.getElementById('quiz-progress-bar').style.width = `${pct}%`;
+
+      // Exibe feedback explicativo instantâneo
+      const feedbackBox = document.getElementById('feedback-box');
+      const feedbackTitle = document.getElementById('feedback-title');
+      const feedbackIcon = document.getElementById('feedback-icon');
+      const feedbackExplanation = document.getElementById('feedback-explanation');
+
+      feedbackBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'bg-rose-50', 'border-rose-200');
+      if (isRight) {
+        feedbackBox.classList.add('bg-emerald-50', 'border-emerald-200');
+        feedbackIcon.textContent = '✅';
+        feedbackTitle.textContent = 'Resposta Correta!';
+        feedbackTitle.className = 'font-bold text-emerald-900';
+      } else {
+        feedbackBox.classList.add('bg-rose-50', 'border-rose-200');
+        feedbackIcon.textContent = '❌';
+        feedbackTitle.textContent = 'Resposta Incorreta — Veja a explicação:';
+        feedbackTitle.className = 'font-bold text-rose-900';
+      }
+      feedbackExplanation.textContent = q.explanation;
+
+      // Atualiza texto do botão avançar
+      const nextWrapper = document.getElementById('next-btn-wrapper');
+      const nextBtn = nextWrapper.querySelector('button');
+      nextBtn.textContent = currentIdx + 1 < activeQuestions.length
+        ? 'Próxima Questão →'
+        : 'Ver Resultado Final 🏆';
+      nextWrapper.classList.remove('hidden');
+
+      if (ttsEnabled) {
+        speakText(`${isRight ? 'Resposta correta!' : 'Resposta incorreta.'} ${q.explanation}`);
+      }
+    }
+
+    function nextQuestion() {
+      stopSpeech();
+      if (currentIdx + 1 < activeQuestions.length) {
+        currentIdx++;
+        renderQuestion();
+      } else {
+        showFinalResult();
+      }
+    }
+
+    function showFinalResult() {
+      document.getElementById('quiz-card').classList.add('hidden');
+      const resultBox = document.getElementById('quiz-result');
+      resultBox.classList.remove('hidden');
+
+      const total = activeQuestions.length;
+      const percent = Math.round((scoreCorrect / total) * 100);
+
+      document.getElementById('final-correct').textContent = scoreCorrect;
+      document.getElementById('final-wrong').textContent = scoreWrong;
+      document.getElementById('final-percent').textContent = `${percent}%`;
+
+      const emoji = document.getElementById('result-emoji');
+      const subtitle = document.getElementById('result-subtitle');
+
+      if (percent >= 80) {
+        emoji.textContent = '🏆';
+        subtitle.textContent = 'Excelente domínio! Você mandou muito bem nos conteúdos das anotações.';
+      } else if (percent >= 50) {
+        emoji.textContent = '👏';
+        subtitle.textContent = 'Bom trabalho! Revise os pontos que errou no Guia de Estudo e tente novamente.';
+      } else {
+        emoji.textContent = '📚';
+        subtitle.textContent = 'Continue praticando! Use o Guia de Estudo para fixar cada conceito.';
+      }
+
+      if (ttsEnabled) {
+        speakText(`Quiz concluído! Você acertou ${scoreCorrect} de ${total} questões, obtendo ${percent} por cento de aproveitamento.`);
+      }
+    }
+
+    // =========================================================================
+    // 5. NARRAÇÃO OPCIONAL POR VOZ (WEB SPEECH API - PT-BR)
+    // =========================================================================
+    function toggleTTS() {
+      ttsEnabled = !ttsEnabled;
+      const icon = document.getElementById('tts-icon');
+      const label = document.getElementById('tts-label');
+      const btn = document.getElementById('btn-tts');
+
+      if (ttsEnabled) {
+        icon.textContent = '🔊';
+        label.textContent = 'Voz: On';
+        btn.classList.add('border-teal-500', 'bg-teal-50', 'text-teal-800');
+        speakCurrentQuestion();
+      } else {
+        icon.textContent = '🔇';
+        label.textContent = 'Voz: Off';
+        btn.classList.remove('border-teal-500', 'bg-teal-50', 'text-teal-800');
+        stopSpeech();
+      }
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'pt-BR';
+      utterance.rate = 1.03;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function speakCurrentQuestion() {
+      const q = activeQuestions[currentIdx];
+      if (!q) return;
+      const letters = ['A', 'B', 'C', 'D'];
+      const optionsText = q.shuffledOptions
+        .map((opt, i) => `Alternativa ${letters[i]}: ${opt.text}`)
+        .join('. ');
+      speakText(`${q.question}. ${optionsText}`);
+    }
+
+    function stopSpeech() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    // =========================================================================
+    // 6. ALTERNÂNCIA ENTRE ABAS (GUIA DE ESTUDO / QUIZ INTERATIVO)
+    // =========================================================================
+    function switchTab(tab) {
+      stopSpeech();
+      const viewGuia = document.getElementById('view-guia');
+      const viewQuiz = document.getElementById('view-quiz');
+      const btnGuia = document.getElementById('tab-guia');
+      const btnQuiz = document.getElementById('tab-quiz');
+
+      if (tab === 'guia') {
+        viewGuia.classList.remove('hidden');
+        viewQuiz.classList.add('hidden');
+        btnGuia.className = 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-teal-700 shadow-sm';
+        btnQuiz.className = 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900';
+      } else {
+        viewGuia.classList.add('hidden');
+        viewQuiz.classList.remove('hidden');
+        btnQuiz.className = 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-teal-700 shadow-sm';
+        btnGuia.className = 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900';
+        if (activeQuestions.length === 0) {
+          startQuiz();
+        }
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Inicialização ao carregar a página
+    document.addEventListener('DOMContentLoaded', () => {
+      renderGuide();
+      startQuiz();
+    });
+  </script>
+</body>
+</html>
+```
