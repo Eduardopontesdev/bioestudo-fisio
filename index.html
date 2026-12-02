@@ -1,46 +1,26 @@
-
+```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BioEstudo | Citologia, Histologia e Fisiologia</title>
+  <title>BioEstudo — Guia Ilustrado e Quiz de Histologia e Fisiologia</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-          },
-          colors: {
-            brand: {
-              50: '#f0fdfa',
-              100: '#ccfbf1',
-              500: '#14b8a6',
-              600: '#0d9488',
-              700: '#0f766e',
-              900: '#134e4a',
-            }
-          }
-        }
-      }
-    }
-  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     body {
-      font-family: 'Inter', sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: #f8fafc;
       color: #0f172a;
-      -webkit-tap-highlight-color: transparent;
     }
+
+    /* Acordeão suave para os tópicos do Guia de Estudo */
     .accordion-content {
       display: grid;
       grid-template-rows: 0fr;
-      transition: grid-template-rows 0.28s ease-out;
+      transition: grid-template-rows 0.28s ease;
     }
     .accordion-content.open {
       grid-template-rows: 1fr;
@@ -48,47 +28,72 @@
     .accordion-inner {
       overflow: hidden;
     }
+
+    /* Rotação do ícone de seta */
     .rotate-icon {
       transition: transform 0.25s ease;
     }
     .rotate-icon.open {
       transform: rotate(180deg);
     }
+
+    /* Animação leve de entrada */
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
     .animate-fade {
-      animation: fadeIn 0.25s ease-out forwards;
+      animation: fadeIn 0.24s ease-out forwards;
+    }
+
+    /* Responsividade e legibilidade das ilustrações SVG */
+    .svg-diagram svg {
+      width: 100%;
+      height: auto;
+      max-height: 255px;
+      display: block;
+      margin: 0 auto;
+    }
+    .modal-svg-container svg {
+      width: 100%;
+      height: auto;
+      max-height: 70vh;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Sombra sutil para dar profundidade científica aos diagramas */
+    .diagram-shadow {
+      filter: drop-shadow(0 6px 14px rgba(15, 23, 42, 0.08));
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col bg-slate-50 text-slate-800">
 
-  <!-- Cabeçalho Fixo -->
+  <!-- Cabeçalho Superior Fixo -->
   <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
-    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-teal-600 text-white flex items-center justify-center shadow-sm">
-          <!-- Ícone DNA / Célula SVG -->
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-teal-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+          <!-- Ícone científico SVG -->
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
           </svg>
         </div>
-        <div>
-          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 leading-tight">BioEstudo</h1>
-          <p class="text-[11px] sm:text-xs text-slate-500 font-medium">Citologia, Histologia & Fisiologia</p>
+        <div class="truncate">
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 leading-tight truncate">BioEstudo</h1>
+          <p class="text-[11px] sm:text-xs text-slate-500 font-medium truncate">Citologia, Histologia e Fisiologia Humana</p>
         </div>
       </div>
 
-      <!-- Navegação Principal (Abas) -->
-      <nav class="flex bg-slate-100 p-1 rounded-xl border border-slate-200/80" aria-label="Navegação principal">
-        <button id="tab-guia" onclick="switchTab('guia')"
-          class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-teal-700 shadow-sm">
+      <!-- Alternância entre Guia de Estudo e Quiz Interativo -->
+      <nav aria-label="Navegação principal" class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200 shrink-0">
+        <button id="tab-guide" type="button"
+          class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition bg-white text-teal-700 shadow-sm">
           Guia de Estudo
         </button>
-        <button id="tab-quiz" onclick="switchTab('quiz')"
-          class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900">
+        <button id="tab-quiz" type="button"
+          class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition text-slate-600 hover:text-slate-900">
           Quiz Interativo
         </button>
       </nav>
@@ -96,440 +101,1218 @@
   </header>
 
   <!-- Conteúdo Principal -->
-  <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-5 sm:py-7">
+  <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-5 sm:py-6">
 
-    <!-- ==================== ABA 1: GUIA DE ESTUDO ==================== -->
-    <section id="view-guia" class="animate-fade space-y-4">
-      <!-- Banner Introdutório + Controles -->
-      <div class="bg-gradient-to-br from-teal-600 to-emerald-700 rounded-2xl p-5 text-white shadow-md">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <span class="inline-block text-[11px] font-bold uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-full mb-1.5">
-              Resumo Baseado nas Anotações
-            </span>
-            <h2 class="text-lg sm:text-xl font-bold leading-snug">Conteúdo Revisado e Estruturado</h2>
-            <p class="text-xs sm:text-sm text-teal-50 mt-1">
-              Toque nos módulos abaixo para expandir os conceitos-chave, siglas corrigidas e mecanismos fisiológicos.
-            </p>
-          </div>
-          <div class="flex gap-2 shrink-0">
-            <button onclick="toggleAllCards(true)" class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-semibold transition">
-              Expandir Tudo
+    <!-- ==================== SEÇÃO 1: GUIA DE ESTUDO ==================== -->
+    <section id="section-guide" class="space-y-4 animate-fade">
+      <!-- Banner Resumo das Anotações -->
+      <div class="bg-gradient-to-br from-teal-700 to-emerald-800 text-white rounded-2xl p-4 sm:p-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+          <span class="text-[11px] font-bold uppercase tracking-wider bg-white/15 px-2.5 py-0.5 rounded-full">
+            Baseado nas Anotações (Imagens 1 e 2)
+          </span>
+          <span class="text-xs text-teal-100 font-medium">8 Módulos Ilustrados</span>
+        </div>
+        <h2 class="text-lg sm:text-xl font-extrabold leading-snug">
+          Resumo Organizado, Esclarecimento de Siglas e Atlas Vetorial
+        </h2>
+        <p class="text-xs sm:text-sm text-teal-50 mt-1 leading-relaxed">
+          Explore os cartões abaixo, amplie as ilustrações para estudar detalhes e revise os tópicos indicados para prova: membrana, bomba de Na⁺/K⁺, leucócitos (BEN e LM), reação alérgica, hematopoiese/hemácias, micróglia/glia, sistema nervoso autônomo, coração/circulação e respiração/hematose.
+        </p>
+      </div>
+
+      <!-- Barra de Busca e Ações Rápidas -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-3 sm:p-4 shadow-sm space-y-3">
+        <div class="relative">
+          <input id="search-input" type="text"
+            placeholder="Buscar por tema (ex.: colesterol, sódio, basófilo, micróglia, coração, hematose)..."
+            class="w-full pl-9 pr-9 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500 focus:bg-white transition" />
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+          </svg>
+          <button id="clear-search-btn" type="button" title="Limpar busca"
+            class="hidden text-xs font-bold text-slate-400 hover:text-slate-700 px-2 py-1 rounded-md absolute right-2 top-2">
+            ✕
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span id="guide-count-label" class="text-slate-500 font-medium">Exibindo 8 tópicos</span>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" data-cat-filter="ALL" class="guide-cat-btn px-2.5 py-1 rounded-lg bg-teal-600 text-white font-semibold transition">
+              Todos
             </button>
-            <button onclick="toggleAllCards(false)" class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-semibold transition">
-              Recolher
+            <button type="button" data-cat-filter="Citologia" class="guide-cat-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold transition">
+              Citologia
+            </button>
+            <button type="button" data-cat-filter="Sangue" class="guide-cat-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold transition">
+              Sangue
+            </button>
+            <button type="button" data-cat-filter="Neuro" class="guide-cat-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold transition">
+              Neuro / SNA
+            </button>
+            <button type="button" data-cat-filter="CardioResp" class="guide-cat-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold transition">
+              Cardio / Resp.
+            </button>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="expand-all-btn" type="button"
+              class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold transition">
+              Expandir todos
+            </button>
+            <button id="collapse-all-btn" type="button"
+              class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold transition">
+              Recolher todos
             </button>
           </div>
         </div>
       </div>
 
-      <!-- Campo de Busca Rápida no Guia -->
-      <div class="relative">
-        <input type="text" id="search-guide" oninput="filterGuide()"
-          placeholder="Buscar conceito (ex: colesterol, Na+/K+, micróglia, hematose...)"
-          class="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 shadow-sm" />
-        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
-        </svg>
-      </div>
-
-      <!-- Container dos Cartões de Estudo -->
+      <!-- Lista de Cartões do Guia -->
       <div id="guide-container" class="space-y-3"></div>
-
-      <!-- Chamada para o Quiz ao final do guia -->
-      <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-sm mt-6">
-        <div>
-          <h3 class="font-bold text-slate-900 text-sm sm:text-base">Pronto para testar seus conhecimentos?</h3>
-          <p class="text-xs text-slate-500">Resolva 20 questões comentadas com embaralhamento automático.</p>
-        </div>
-        <button onclick="switchTab('quiz')"
-          class="w-full sm:w-auto px-5 py-2.5 bg-teal-600 hover:bg-teal-700 text-white font-semibold text-sm rounded-xl shadow-sm transition">
-          Iniciar Quiz Agora →
-        </button>
-      </div>
     </section>
 
-    <!-- ==================== ABA 2: QUIZ INTERATIVO ==================== -->
-    <section id="view-quiz" class="hidden animate-fade space-y-4">
-
-      <!-- Painel Superior do Quiz (Filtro + Áudio + Placar) -->
-      <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex-1 min-w-[200px]">
-            <label for="topic-filter" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">
-              Filtrar por Tema
-            </label>
-            <select id="topic-filter" onchange="startQuiz()"
-              class="w-full bg-slate-50 border border-slate-200 text-slate-800 text-xs sm:text-sm font-semibold rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-500">
-              <option value="ALL">Todos os Temas (Completo)</option>
-              <option value="Membrana e Transporte">Membrana Plasmática & Bomba Na⁺/K⁺</option>
-              <option value="Sangue e Imunidade">Células de Defesa, Alergia & Hemácias</option>
-              <option value="Tecido Nervoso">Tecido Nervoso, Glia & SNA</option>
-              <option value="Cardiovascular e Respiratório">Coração, Circulação & Respiração</option>
-            </select>
+    <!-- ==================== SEÇÃO 2: QUIZ INTERATIVO ==================== -->
+    <section id="section-quiz" class="hidden space-y-4 animate-fade">
+      <!-- Controles de Tema e Leitura de Voz Opcional -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-4 shadow-sm space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-slate-900">Quiz de Fixação (20 Questões)</h2>
+            <p class="text-xs text-slate-500">Responda com atenção: cada questão bloqueia após a sua escolha.</p>
           </div>
-
-          <div class="flex items-center gap-2 self-end">
-            <!-- Toggle Leitura em Voz Alta (Web Speech API) -->
-            <button id="btn-tts" onclick="toggleTTS()" title="Ativar/Desativar leitura em voz alta (pt-BR)"
-              class="flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition">
-              <span id="tts-icon">🔇</span>
-              <span id="tts-label">Voz: Off</span>
-            </button>
-
-            <button onclick="startQuiz()" title="Reiniciar e embaralhar questões"
-              class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition">
-              ↻ Embaralhar
+          <div class="flex items-center gap-2">
+            <select id="quiz-topic-filter" aria-label="Filtrar questões por tema"
+              class="text-xs sm:text-sm font-medium bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-500">
+              <option value="ALL">Todos os temas (20)</option>
+              <option value="Membrana e Transporte">Membrana e Transporte</option>
+              <option value="Sangue e Imunidade">Sangue e Imunidade</option>
+              <option value="Tecido Nervoso">Tecido Nervoso e SNA</option>
+              <option value="Cardiovascular e Respiratório">Cardiovascular e Respiratório</option>
+            </select>
+            <button id="tts-toggle-btn" type="button"
+              class="text-xs font-semibold px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 transition whitespace-nowrap">
+              Leitura: OFF
             </button>
           </div>
         </div>
 
-        <!-- Barra de Progresso e Placar em Tempo Real -->
-        <div class="pt-1">
-          <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
-            <span id="quiz-progress-text" class="text-slate-600">Questão 1 de 20</span>
+        <!-- Barra de Progresso e Placar -->
+        <div class="space-y-1.5 pt-1">
+          <div class="flex items-center justify-between text-xs font-semibold">
+            <span id="progress-label" class="text-slate-600">Questão 1 de 20</span>
             <div class="flex items-center gap-3">
-              <span class="text-emerald-600">✓ Acertos: <strong id="score-correct">0</strong></span>
-              <span class="text-rose-600">✕ Erros: <strong id="score-wrong">0</strong></span>
+              <span id="score-correct-label" class="text-emerald-700">Acertos: 0</span>
+              <span id="score-wrong-label" class="text-rose-700">Erros: 0</span>
             </div>
           </div>
-          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
-            <div id="quiz-progress-bar" class="h-full bg-teal-600 transition-all duration-300 rounded-full" style="width: 5%"></div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200/70">
+            <div id="progress-bar" class="h-full bg-teal-600 transition-all duration-300 rounded-full" style="width: 5%;"></div>
           </div>
         </div>
       </div>
 
-      <!-- Cartão da Questão Ativa -->
-      <div id="quiz-card" class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
+      <!-- Caixa da Questão Atual -->
+      <div id="quiz-card" class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-sm space-y-4">
         <div class="flex items-center justify-between gap-2">
-          <span id="question-badge" class="inline-block text-[11px] font-bold uppercase tracking-wider bg-teal-50 text-teal-700 border border-teal-200 px-2.5 py-1 rounded-lg">
+          <span id="question-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-md bg-teal-50 text-teal-700 border border-teal-200">
             Tema
           </span>
-          <button onclick="speakCurrentQuestion()" id="btn-speak-now"
-            class="text-xs font-semibold text-teal-700 hover:text-teal-800 flex items-center gap-1 px-2.5 py-1 rounded-lg bg-teal-50/70 hover:bg-teal-100 transition">
-            🔊 Ouvir Questão
+          <button id="speak-question-btn" type="button"
+            class="text-xs font-semibold text-teal-700 hover:text-teal-800 flex items-center gap-1 px-2.5 py-1 rounded-lg bg-teal-50 hover:bg-teal-100 transition">
+            Ler questão
           </button>
+        </div>
+
+        <!-- Ilustração SVG de Apoio da Questão -->
+        <div id="quiz-illustration-box" class="bg-slate-50 border border-slate-200/90 rounded-xl p-3">
+          <div id="quiz-illustration-svg" class="svg-diagram"></div>
+          <div class="flex items-center justify-between gap-2 mt-2 pt-2 border-t border-slate-200/80 text-[11px] text-slate-500">
+            <span id="quiz-illustration-caption" class="font-medium truncate">Esquema de referência</span>
+            <button id="quiz-zoom-btn" type="button"
+              class="shrink-0 font-bold text-teal-700 hover:underline">
+              Ampliar imagem
+            </button>
+          </div>
         </div>
 
         <h3 id="question-text" class="text-base sm:text-lg font-bold text-slate-900 leading-snug">
           Carregando questão...
         </h3>
 
-        <!-- Lista de Alternativas -->
+        <!-- Alternativas -->
         <div id="options-container" class="space-y-2.5"></div>
 
-        <!-- Caixa de Feedback Instantâneo -->
-        <div id="feedback-box" class="hidden rounded-xl p-4 border text-sm animate-fade">
-          <div class="flex items-start gap-2.5">
-            <span id="feedback-icon" class="text-lg leading-none mt-0.5">💡</span>
-            <div class="space-y-1">
-              <p id="feedback-title" class="font-bold"></p>
-              <p id="feedback-explanation" class="text-slate-700 leading-relaxed text-xs sm:text-sm"></p>
-            </div>
-          </div>
+        <!-- Feedback Explicativo -->
+        <div id="feedback-box" class="hidden rounded-xl p-3.5 sm:p-4 border text-xs sm:text-sm leading-relaxed animate-fade">
+          <p id="feedback-title" class="font-extrabold mb-1"></p>
+          <p id="feedback-text" class="text-slate-700"></p>
         </div>
 
         <!-- Botão Próxima Questão -->
         <div id="next-btn-wrapper" class="hidden pt-1 flex justify-end">
-          <button onclick="nextQuestion()"
-            class="w-full sm:w-auto px-6 py-3 bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm rounded-xl shadow-sm transition">
+          <button id="next-question-btn" type="button"
+            class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow-sm transition">
             Próxima Questão →
           </button>
         </div>
       </div>
 
-      <!-- Tela de Resultado Final (Oculta até concluir) -->
-      <div id="quiz-result" class="hidden bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 text-center shadow-sm space-y-5 animate-fade">
-        <div id="result-emoji" class="w-16 h-16 mx-auto rounded-2xl bg-teal-50 text-3xl flex items-center justify-center border border-teal-200">
-          🏆
+      <!-- Tela Final de Resumo do Quiz -->
+      <div id="quiz-summary" class="hidden bg-white border border-slate-200 rounded-2xl p-6 text-center shadow-sm space-y-4 animate-fade">
+        <div class="w-14 h-14 rounded-2xl bg-teal-50 text-teal-700 border border-teal-200 flex items-center justify-center mx-auto text-xl font-extrabold">
+          ✓
         </div>
-        <div>
-          <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">Quiz Concluído!</h3>
-          <p id="result-subtitle" class="text-sm text-slate-500 mt-1">Confira seu desempenho geral abaixo.</p>
-        </div>
-
-        <div class="grid grid-cols-3 gap-3 max-w-md mx-auto">
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
-            <span class="block text-[11px] font-bold text-slate-400 uppercase">Acertos</span>
-            <span id="final-correct" class="text-xl font-extrabold text-emerald-600">0</span>
-          </div>
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
-            <span class="block text-[11px] font-bold text-slate-400 uppercase">Erros</span>
-            <span id="final-wrong" class="text-xl font-extrabold text-rose-600">0</span>
-          </div>
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
-            <span class="block text-[11px] font-bold text-slate-400 uppercase">Aproveit.</span>
-            <span id="final-percent" class="text-xl font-extrabold text-teal-700">0%</span>
-          </div>
+        <div class="space-y-1">
+          <h3 class="text-xl font-extrabold text-slate-900">Rodada Concluída!</h3>
+          <p id="summary-message" class="text-sm text-slate-600"></p>
         </div>
 
-        <div class="flex flex-col sm:flex-row justify-center gap-3 pt-2">
-          <button onclick="startQuiz()"
-            class="px-6 py-3 bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm rounded-xl shadow-sm transition">
-            ↻ Refazer Quiz (Nova Ordem)
+        <div class="grid grid-cols-3 gap-2.5 max-w-md mx-auto pt-1">
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="text-[11px] font-bold text-slate-500 uppercase block">Total</span>
+            <span id="summary-total" class="text-lg font-extrabold text-slate-900">20</span>
+          </div>
+          <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+            <span class="text-[11px] font-bold text-emerald-700 uppercase block">Acertos</span>
+            <span id="summary-correct" class="text-lg font-extrabold text-emerald-800">0</span>
+          </div>
+          <div class="p-3 rounded-xl bg-rose-50 border border-rose-200">
+            <span class="text-[11px] font-bold text-rose-700 uppercase block">Erros</span>
+            <span id="summary-wrong" class="text-lg font-extrabold text-rose-800">0</span>
+          </div>
+        </div>
+
+        <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-2.5">
+          <button id="restart-quiz-btn" type="button"
+            class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow-sm transition">
+            Refazer Quiz
           </button>
-          <button onclick="switchTab('guia')"
-            class="px-6 py-3 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm rounded-xl transition">
-            Revisar Guia de Estudo
+          <button id="back-to-guide-btn" type="button"
+            class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm transition">
+            Voltar ao Guia de Estudo
           </button>
         </div>
+
+        <!-- Revisão detalhada da rodada -->
+        <div id="summary-review-list" class="text-left pt-4 border-t border-slate-100 space-y-2.5"></div>
       </div>
-
     </section>
+
   </main>
 
-  <!-- Rodapé Discreto -->
-  <footer class="border-t border-slate-200 bg-white py-4 px-4 text-center text-xs text-slate-400">
-    BioEstudo • Material interativo elaborado a partir das anotações de aula.
+  <!-- Rodapé -->
+  <footer class="border-t border-slate-200 bg-white py-4 px-4 text-center text-xs text-slate-500">
+    BioEstudo • Material de estudo offline em português com ilustrações vetoriais SVG e quiz interativo.
   </footer>
+
+  <!-- Modal de Zoom para Ilustrações SVG -->
+  <div id="zoom-modal" role="dialog" aria-modal="true" aria-labelledby="zoom-modal-title"
+    class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+    <div id="zoom-modal-card" class="bg-white rounded-2xl max-w-3xl w-full p-4 sm:p-6 shadow-2xl space-y-3 animate-fade">
+      <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-3">
+        <div class="min-w-0">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-teal-700 block">Visualização Ampliada</span>
+          <h4 id="zoom-modal-title" class="text-sm sm:text-base font-extrabold text-slate-900 truncate">Ilustração</h4>
+        </div>
+        <button id="close-zoom-btn" type="button" aria-label="Fechar ampliação"
+          class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center shrink-0 transition">
+          ✕
+        </button>
+      </div>
+      <div id="zoom-modal-body" class="modal-svg-container bg-slate-50 rounded-xl p-3 border border-slate-200 overflow-auto"></div>
+      <p id="zoom-modal-caption" class="text-xs text-slate-600 text-center font-medium leading-relaxed"></p>
+    </div>
+  </div>
 
   <!-- ==================== JAVASCRIPT ==================== -->
   <script>
+    'use strict';
+
     // =========================================================================
-    // 1. DADOS DO GUIA DE ESTUDO (FIÉIS ÀS ANOTAÇÕES + CORREÇÕES DE SIGLAS)
+    // 1. ILUSTRAÇÕES VETORIAIS (SVG) REALISTAS, SOMBREADAS E CIENTÍFICAS
+    // =========================================================================
+    const svgIllustrations = {
+      membrana: {
+        title: 'Membrana Plasmática, Colesterol e Glicocálice (Mosaico Fluido)',
+        caption: 'Bicamada fosfolipídica sombreada, anéis esteroides do colesterol, proteína canal transmembrana e cadeias glicídicas do glicocálice.',
+        svg: `
+          <svg viewBox="0 0 680 285" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="ecfGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#e0f2fe"/>
+                <stop offset="100%" stop-color="#f0f9ff"/>
+              </linearGradient>
+              <linearGradient id="icfGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fef9c3"/>
+                <stop offset="100%" stop-color="#fef3c7"/>
+              </linearGradient>
+              <radialGradient id="headSphere" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#7dd3fc"/>
+                <stop offset="55%" stop-color="#0284c7"/>
+                <stop offset="100%" stop-color="#0c4a6e"/>
+              </radialGradient>
+              <linearGradient id="cholGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fde68a"/>
+                <stop offset="50%" stop-color="#f59e0b"/>
+                <stop offset="100%" stop-color="#b45309"/>
+              </linearGradient>
+              <linearGradient id="protGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#312e81"/>
+                <stop offset="35%" stop-color="#6366f1"/>
+                <stop offset="70%" stop-color="#4338ca"/>
+                <stop offset="100%" stop-color="#1e1b4b"/>
+              </linearGradient>
+              <filter id="softShadow" x="-10%" y="-10%" width="120%" height="125%">
+                <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.14"/>
+              </filter>
+            </defs>
+
+            <rect width="680" height="285" rx="14" fill="#f8fafc"/>
+            <rect x="0" y="0" width="680" height="82" rx="14" fill="url(#ecfGrad)"/>
+            <rect x="0" y="204" width="680" height="81" rx="14" fill="url(#icfGrad)"/>
+            <rect x="0" y="84" width="680" height="118" fill="#fffbeb" opacity="0.55"/>
+
+            <text x="18" y="22" font-size="11" font-weight="800" fill="#0369a1">MEIO EXTRACELULAR (Glicocálice)</text>
+            <text x="18" y="270" font-size="11" font-weight="800" fill="#92400e">MEIO INTRACELULAR (Citosol)</text>
+
+            <!-- Glicocálice (cadeias de carboidratos ligadas a lipídios/proteínas) -->
+            <g stroke="#0d9488" stroke-width="2.2" fill="none" opacity="0.85">
+              <path d="M96 76 L96 60 L86 50 M96 60 L106 50"/>
+              <path d="M168 76 L168 58 L158 47 M168 58 L179 48"/>
+              <path d="M276 68 L276 46 L264 35 M276 46 L288 35"/>
+              <path d="M388 76 L388 59 L378 49 M388 59 L399 49"/>
+            </g>
+            <g fill="#14b8a6" stroke="#0f766e" stroke-width="1.2">
+              <circle cx="86" cy="50" r="4"/><circle cx="106" cy="50" r="4"/><circle cx="96" cy="60" r="4"/>
+              <circle cx="158" cy="47" r="4"/><circle cx="179" cy="48" r="4"/><circle cx="168" cy="58" r="4"/>
+              <circle cx="264" cy="35" r="4.5"/><circle cx="288" cy="35" r="4.5"/><circle cx="276" cy="46" r="4.5"/>
+              <circle cx="378" cy="49" r="4"/><circle cx="399" cy="49" r="4"/><circle cx="388" cy="59" r="4"/>
+            </g>
+
+            <!-- Caudas hidrofóbicas duplas onduladas (esquerda e direita) -->
+            <g stroke="#64748b" stroke-width="1.8" fill="none" opacity="0.85">
+              <path d="M44 95 Q41 113 45 134 M51 95 Q55 113 50 134"/>
+              <path d="M68 95 Q65 113 69 134 M75 95 Q79 113 74 134"/>
+              <path d="M92 95 Q89 113 93 134 M99 95 Q103 113 98 134"/>
+              <path d="M116 95 Q113 113 117 134 M123 95 Q127 113 122 134"/>
+              <path d="M140 95 Q137 113 141 134 M147 95 Q151 113 146 134"/>
+              <path d="M164 95 Q161 113 165 134 M171 95 Q175 113 170 134"/>
+              <path d="M188 95 Q185 113 189 134 M195 95 Q199 113 194 134"/>
+              <path d="M212 95 Q209 113 213 134 M219 95 Q223 113 218 134"/>
+
+              <path d="M44 191 Q41 172 45 152 M51 191 Q55 172 50 152"/>
+              <path d="M68 191 Q65 172 69 152 M75 191 Q79 172 74 152"/>
+              <path d="M92 191 Q89 172 93 152 M99 191 Q103 172 98 152"/>
+              <path d="M116 191 Q113 172 117 152 M123 191 Q127 172 122 152"/>
+              <path d="M140 191 Q137 172 141 152 M147 191 Q151 172 146 152"/>
+              <path d="M164 191 Q161 172 165 152 M171 191 Q175 172 170 152"/>
+              <path d="M188 191 Q185 172 189 152 M195 191 Q199 172 194 152"/>
+              <path d="M212 191 Q209 172 213 152 M219 191 Q223 172 218 152"/>
+
+              <path d="M342 95 Q339 113 343 134 M349 95 Q353 113 348 134"/>
+              <path d="M366 95 Q363 113 367 134 M373 95 Q377 113 372 134"/>
+              <path d="M390 95 Q387 113 391 134 M397 95 Q401 113 396 134"/>
+              <path d="M414 95 Q411 113 415 134 M421 95 Q425 113 420 134"/>
+              <path d="M438 95 Q435 113 439 134 M445 95 Q449 113 444 134"/>
+              <path d="M462 95 Q459 113 463 134 M469 95 Q473 113 468 134"/>
+
+              <path d="M342 191 Q339 172 343 152 M349 191 Q353 172 348 152"/>
+              <path d="M366 191 Q363 172 367 152 M373 191 Q377 172 372 152"/>
+              <path d="M390 191 Q387 172 391 152 M397 191 Q401 172 396 152"/>
+              <path d="M414 191 Q411 172 415 152 M421 191 Q425 172 420 152"/>
+              <path d="M438 191 Q435 172 439 152 M445 191 Q449 172 444 152"/>
+              <path d="M462 191 Q459 172 463 152 M469 191 Q473 172 468 152"/>
+            </g>
+
+            <!-- Colesterol com anéis esteroides realistas -->
+            <g fill="url(#cholGrad)" stroke="#92400e" stroke-width="1.3" filter="url(#softShadow)">
+              <polygon points="82,94 87,101 87,110 82,115 77,110 77,101"/>
+              <polygon points="154,94 159,101 159,110 154,115 149,110 149,101"/>
+              <polygon points="106,192 111,185 111,176 106,171 101,176 101,185"/>
+              <polygon points="178,192 183,185 183,176 178,171 173,176 173,185"/>
+              <polygon points="378,94 383,101 383,110 378,115 373,110 373,101"/>
+              <polygon points="426,192 431,185 431,176 426,171 421,176 421,185"/>
+            </g>
+
+            <!-- Cabeças hidrofílicas esféricas sombreadas -->
+            <g fill="url(#headSphere)" stroke="#0369a1" stroke-width="1.2">
+              <circle cx="47" cy="86" r="9.5"/><circle cx="71" cy="86" r="9.5"/><circle cx="95" cy="86" r="9.5"/>
+              <circle cx="119" cy="86" r="9.5"/><circle cx="143" cy="86" r="9.5"/><circle cx="167" cy="86" r="9.5"/>
+              <circle cx="191" cy="86" r="9.5"/><circle cx="215" cy="86" r="9.5"/>
+              <circle cx="47" cy="200" r="9.5"/><circle cx="71" cy="200" r="9.5"/><circle cx="95" cy="200" r="9.5"/>
+              <circle cx="119" cy="200" r="9.5"/><circle cx="143" cy="200" r="9.5"/><circle cx="167" cy="200" r="9.5"/>
+              <circle cx="191" cy="200" r="9.5"/><circle cx="215" cy="200" r="9.5"/>
+
+              <circle cx="345" cy="86" r="9.5"/><circle cx="369" cy="86" r="9.5"/><circle cx="393" cy="86" r="9.5"/>
+              <circle cx="417" cy="86" r="9.5"/><circle cx="441" cy="86" r="9.5"/><circle cx="465" cy="86" r="9.5"/>
+              <circle cx="345" cy="200" r="9.5"/><circle cx="369" cy="200" r="9.5"/><circle cx="393" cy="200" r="9.5"/>
+              <circle cx="417" cy="200" r="9.5"/><circle cx="441" cy="200" r="9.5"/><circle cx="465" cy="200" r="9.5"/>
+            </g>
+
+            <!-- Proteína Canal Transmembrana -->
+            <g filter="url(#softShadow)">
+              <rect x="242" y="68" width="76" height="150" rx="24" fill="url(#protGrad)" stroke="#1e1b4b" stroke-width="2"/>
+              <rect x="271" y="68" width="18" height="150" rx="7" fill="#e0e7ff" opacity="0.9"/>
+              <line x1="256" y1="88" x2="256" y2="198" stroke="#a5b4fc" stroke-width="2" stroke-dasharray="5 4"/>
+              <line x1="304" y1="88" x2="304" y2="198" stroke="#a5b4fc" stroke-width="2" stroke-dasharray="5 4"/>
+            </g>
+            <text x="280" y="57" text-anchor="middle" font-size="10.5" font-weight="800" fill="#312e81">Proteína Canal</text>
+
+            <!-- Painel Lateral de Referência -->
+            <rect x="492" y="54" width="172" height="176" rx="12" fill="#ffffff" stroke="#cbd5e1" filter="url(#softShadow)"/>
+            <text x="578" y="74" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">COMPONENTES</text>
+            <circle cx="508" cy="95" r="7" fill="url(#headSphere)" stroke="#0369a1"/>
+            <text x="522" y="99" font-size="10.5" font-weight="700" fill="#1e293b">Cabeça polar (hidrofílica)</text>
+            <line x1="504" y1="114" x2="504" y2="130" stroke="#64748b" stroke-width="2.2"/>
+            <line x1="511" y1="114" x2="511" y2="130" stroke="#64748b" stroke-width="2.2"/>
+            <text x="522" y="125" font-size="10.5" font-weight="700" fill="#1e293b">Caudas apolares</text>
+            <polygon points="508,139 514,146 512,155 508,159 504,155 504,146" fill="url(#cholGrad)" stroke="#92400e"/>
+            <text x="522" y="149" font-size="10.5" font-weight="800" fill="#b45309">Colesterol</text>
+            <text x="522" y="161" font-size="9" fill="#475569">Estabiliza e regula fluidez</text>
+            <circle cx="508" cy="178" r="5" fill="#14b8a6" stroke="#0f766e"/>
+            <text x="522" y="182" font-size="10.5" font-weight="700" fill="#0f766e">Glicocálice</text>
+            <rect x="502" y="194" width="12" height="18" rx="4" fill="url(#protGrad)"/>
+            <text x="522" y="207" font-size="10.5" font-weight="700" fill="#312e81">Proteína transmembrana</text>
+          </svg>
+        `
+      },
+      bombaNaK: {
+        title: 'Bomba de Sódio e Potássio (Na⁺/K⁺-ATPase) — Ciclo em Duas Conformações',
+        caption: 'Esquerda: ligação intracelular de 3 Na⁺ e hidrólise de ATP → ADP + Pi. Direita: abertura extracelular liberando 3 Na⁺ e ligando 2 K⁺.',
+        svg: `
+          <svg viewBox="0 0 680 285" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="pumpBody" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#6366f1"/>
+                <stop offset="55%" stop-color="#4338ca"/>
+                <stop offset="100%" stop-color="#1e1b4b"/>
+              </linearGradient>
+              <radialGradient id="naOrb" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#fda4af"/>
+                <stop offset="60%" stop-color="#e11d48"/>
+                <stop offset="100%" stop-color="#881337"/>
+              </radialGradient>
+              <radialGradient id="kOrb" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#6ee7b7"/>
+                <stop offset="60%" stop-color="#059669"/>
+                <stop offset="100%" stop-color="#064e3b"/>
+              </radialGradient>
+              <filter id="pumpShadow" x="-15%" y="-15%" width="130%" height="130%">
+                <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.15"/>
+              </filter>
+            </defs>
+
+            <rect width="680" height="285" rx="14" fill="#f8fafc"/>
+            <rect x="0" y="0" width="680" height="86" rx="14" fill="#eff6ff"/>
+            <rect x="0" y="196" width="680" height="89" rx="14" fill="#f0fdf4"/>
+            <text x="18" y="22" font-size="11" font-weight="800" fill="#1d4ed8">MEIO EXTRACELULAR ([Na⁺] alta)</text>
+            <text x="18" y="272" font-size="11" font-weight="800" fill="#15803d">MEIO INTRACELULAR ([K⁺] alta)</text>
+
+            <!-- Membrana com sombra -->
+            <rect x="0" y="88" width="680" height="106" fill="#e2e8f0" opacity="0.65"/>
+            <line x1="0" y1="88" x2="680" y2="88" stroke="#0284c7" stroke-width="5" stroke-dasharray="14 6"/>
+            <line x1="0" y1="194" x2="680" y2="194" stroke="#0284c7" stroke-width="5" stroke-dasharray="14 6"/>
+
+            <!-- ETAPA 1 (Esquerda): Abertura Intracelular + ATP -->
+            <text x="175" y="45" text-anchor="middle" font-size="11.5" font-weight="800" fill="#312e81">1. Ligação de 3 Na⁺ e Hidrólise de ATP</text>
+            <g filter="url(#pumpShadow)">
+              <path d="M122 72 C122 58, 228 58, 228 72 L214 214 C194 222, 156 222, 136 214 Z" fill="url(#pumpBody)" stroke="#1e1b4b" stroke-width="2"/>
+              <!-- Cavidade aberta para o interior -->
+              <path d="M150 218 L175 152 L200 218 Z" fill="#f0fdf4"/>
+            </g>
+
+            <!-- 3 Na+ entrando da célula para o sítio -->
+            <circle cx="144" cy="224" r="12.5" fill="url(#naOrb)" stroke="#881337" stroke-width="1.5"/>
+            <text x="144" y="228" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">Na⁺</text>
+            <circle cx="175" cy="233" r="12.5" fill="url(#naOrb)" stroke="#881337" stroke-width="1.5"/>
+            <text x="175" y="237" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">Na⁺</text>
+            <circle cx="206" cy="224" r="12.5" fill="url(#naOrb)" stroke="#881337" stroke-width="1.5"/>
+            <text x="206" y="228" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">Na⁺</text>
+
+            <!-- Caixa ATP -> ADP + Pi -->
+            <rect x="20" y="114" width="96" height="54" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+            <text x="68" y="135" text-anchor="middle" font-size="10.5" font-weight="800" fill="#92400e">ATP ➔ ADP+Pi</text>
+            <text x="68" y="152" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">Fosforila bomba</text>
+
+            <!-- Seta de transição para Etapa 2 -->
+            <path d="M255 141 L325 141" stroke="#4f46e5" stroke-width="3.5" fill="none"/>
+            <polygon points="335,141 322,133 322,149" fill="#4f46e5"/>
+            <text x="295" y="128" text-anchor="middle" font-size="10" font-weight="800" fill="#3730a3">Mudança</text>
+            <text x="295" y="158" text-anchor="middle" font-size="9.5" font-weight="700" fill="#4338ca">conformacional</text>
+
+            <!-- ETAPA 2 (Direita): Abertura Extracelular liberando 3 Na+ e captando 2 K+ -->
+            <text x="485" y="45" text-anchor="middle" font-size="11.5" font-weight="800" fill="#312e81">2. Libera 3 Na⁺ (Fora) e Capta 2 K⁺ (Dentro)</text>
+            <g filter="url(#pumpShadow)">
+              <path d="M432 68 C452 60, 518 60, 538 68 L524 212 C524 226, 446 226, 446 212 Z" fill="url(#pumpBody)" stroke="#1e1b4b" stroke-width="2"/>
+              <!-- Cavidade aberta para o exterior -->
+              <path d="M458 64 L485 130 L512 64 Z" fill="#eff6ff"/>
+            </g>
+
+            <!-- 3 Na+ saindo para o meio extracelular -->
+            <circle cx="452" cy="58" r="12.5" fill="url(#naOrb)" stroke="#881337" stroke-width="1.5"/>
+            <text x="452" y="62" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">Na⁺</text>
+            <circle cx="485" cy="54" r="12.5" fill="url(#naOrb)" stroke="#881337" stroke-width="1.5"/>
+            <text x="485" y="58" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">Na⁺</text>
+            <circle cx="518" cy="58" r="12.5" fill="url(#naOrb)" stroke="#881337" stroke-width="1.5"/>
+            <text x="518" y="62" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">Na⁺</text>
+
+            <!-- 2 K+ entrando do meio extracelular/sítio para dentro -->
+            <path d="M485 138 L485 218" stroke="#059669" stroke-width="3" stroke-dasharray="4 3"/>
+            <polygon points="485,226 479,215 491,215" fill="#059669"/>
+            <circle cx="458" cy="228" r="12.5" fill="url(#kOrb)" stroke="#064e3b" stroke-width="1.5"/>
+            <text x="458" y="232" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">K⁺</text>
+            <circle cx="514" cy="228" r="12.5" fill="url(#kOrb)" stroke="#064e3b" stroke-width="1.5"/>
+            <text x="514" y="232" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">K⁺</text>
+
+            <!-- Resumo lateral -->
+            <rect x="556" y="102" width="110" height="84" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+            <text x="611" y="122" text-anchor="middle" font-size="10.5" font-weight="800" fill="#be123c">3 Na⁺ ➔ FORA</text>
+            <text x="611" y="140" text-anchor="middle" font-size="10.5" font-weight="800" fill="#047857">2 K⁺ ➔ DENTRO</text>
+            <text x="611" y="161" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">Transporte Ativo</text>
+            <text x="611" y="174" text-anchor="middle" font-size="9" fill="#64748b">Mantém gradientes</text>
+          </svg>
+        `
+      },
+      leucocitos: {
+        title: 'Esfregaço Sanguíneo: Granulócitos (BEN) e Agranulócitos (LM)',
+        caption: 'Aspecto microscópico realista com hemácias ao fundo: Neutrófilo, Eosinófilo e Basófilo (BEN); Linfócito e Monócito (LM).',
+        svg: `
+          <svg viewBox="0 0 680 285" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="smearBg" cx="50%" cy="50%" r="65%">
+                <stop offset="0%" stop-color="#fdf4ff"/>
+                <stop offset="100%" stop-color="#f3e8ff"/>
+              </radialGradient>
+              <radialGradient id="rbcMini" cx="40%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#fda4af"/>
+                <stop offset="55%" stop-color="#e11d48"/>
+                <stop offset="100%" stop-color="#9f1239"/>
+              </radialGradient>
+              <radialGradient id="nucPurple" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#7c3aed"/>
+                <stop offset="65%" stop-color="#4c1d95"/>
+                <stop offset="100%" stop-color="#2e1065"/>
+              </radialGradient>
+            </defs>
+
+            <rect width="680" height="285" rx="14" fill="url(#smearBg)"/>
+
+            <!-- Hemácias de fundo do esfregaço -->
+            <g opacity="0.55">
+              <ellipse cx="28" cy="52" rx="14" ry="9" fill="url(#rbcMini)"/>
+              <ellipse cx="136" cy="48" rx="13" ry="8.5" fill="url(#rbcMini)"/>
+              <ellipse cx="242" cy="54" rx="14" ry="9" fill="url(#rbcMini)"/>
+              <ellipse cx="352" cy="46" rx="13" ry="8.5" fill="url(#rbcMini)"/>
+              <ellipse cx="462" cy="52" rx="14" ry="9" fill="url(#rbcMini)"/>
+              <ellipse cx="652" cy="50" rx="13" ry="8.5" fill="url(#rbcMini)"/>
+            </g>
+
+            <!-- Faixa Granulócitos BEN -->
+            <rect x="12" y="14" width="396" height="258" rx="12" fill="#ffffff" fill-opacity="0.72" stroke="#f9a8d4" stroke-width="1.5"/>
+            <text x="210" y="34" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9d174d">GRANULÓCITOS (BEN) — Grânulos Citoplasmáticos</text>
+
+            <!-- 1. Neutrófilo (núcleo multilobulado + grânulos finos) -->
+            <circle cx="80" cy="112" r="43" fill="#fce7f3" stroke="#db2777" stroke-width="2"/>
+            <path d="M58 102 C50 92, 65 82, 74 93 C80 101, 86 88, 96 93 C104 99, 97 113, 87 109 C81 107, 85 124, 73 125 C60 126, 58 112, 66 107 Z" fill="url(#nucPurple)"/>
+            <g fill="#be185d" opacity="0.65">
+              <circle cx="52" cy="122" r="1.4"/><circle cx="104" cy="120" r="1.4"/><circle cx="88" cy="136" r="1.4"/>
+              <circle cx="62" cy="84" r="1.4"/><circle cx="98" cy="82" r="1.4"/><circle cx="75" cy="142" r="1.4"/>
+            </g>
+            <text x="80" y="174" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">Neutrófilo</text>
+            <text x="80" y="190" text-anchor="middle" font-size="9.5" font-weight="800" fill="#be185d">Infecção Bacteriana</text>
+            <text x="80" y="204" text-anchor="middle" font-size="9" fill="#475569">Fagocitose rápida</text>
+
+            <!-- 2. Eosinófilo (núcleo bilobulado + grânulos acidófilos alaranjados) -->
+            <circle cx="210" cy="112" r="43" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+            <g fill="#f97316" opacity="0.85">
+              <circle cx="182" cy="96" r="2.2"/><circle cx="238" cy="96" r="2.2"/><circle cx="178" cy="116" r="2.2"/>
+              <circle cx="242" cy="116" r="2.2"/><circle cx="192" cy="138" r="2.2"/><circle cx="228" cy="138" r="2.2"/>
+              <circle cx="210" cy="143" r="2.2"/><circle cx="210" cy="82" r="2.2"/>
+            </g>
+            <circle cx="197" cy="111" r="11.5" fill="url(#nucPurple)"/>
+            <circle cx="223" cy="111" r="11.5" fill="url(#nucPurple)"/>
+            <line x1="205" y1="111" x2="215" y2="111" stroke="#4c1d95" stroke-width="3.5"/>
+            <text x="210" y="174" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">Eosinófilo</text>
+            <text x="210" y="190" text-anchor="middle" font-size="9.5" font-weight="800" fill="#c2410c">Parasitas e Alergia</text>
+            <text x="210" y="204" text-anchor="middle" font-size="9" fill="#475569">Grânulos acidófilos</text>
+
+            <!-- 3. Basófilo (grânulos basófilos escuros intensos sobre núcleo) -->
+            <circle cx="340" cy="112" r="43" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+            <ellipse cx="340" cy="112" rx="18" ry="13" fill="#5b21b6" opacity="0.55"/>
+            <g fill="#1e1b4b">
+              <circle cx="316" cy="94" r="4.2"/><circle cx="362" cy="94" r="4.2"/><circle cx="312" cy="116" r="4.2"/>
+              <circle cx="367" cy="116" r="4.2"/><circle cx="326" cy="137" r="4.2"/><circle cx="354" cy="137" r="4.2"/>
+              <circle cx="340" cy="84" r="4.2"/><circle cx="340" cy="142" r="4.2"/><circle cx="332" cy="108" r="4"/><circle cx="349" cy="114" r="4"/>
+            </g>
+            <text x="340" y="174" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">Basófilo</text>
+            <text x="340" y="190" text-anchor="middle" font-size="9.5" font-weight="800" fill="#6d28d9">Reação Alérgica</text>
+            <text x="340" y="204" text-anchor="middle" font-size="9" font-weight="700" fill="#5b21b6">Libera Histamina</text>
+
+            <!-- Faixa Agranulócitos LM -->
+            <rect x="420" y="14" width="248" height="258" rx="12" fill="#ffffff" fill-opacity="0.72" stroke="#7dd3fc" stroke-width="1.5"/>
+            <text x="544" y="34" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0369a1">AGRANULÓCITOS (LM)</text>
+
+            <!-- 4. Linfócito (núcleo denso redondo, citoplasma fino) -->
+            <circle cx="482" cy="112" r="39" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+            <circle cx="482" cy="112" r="30" fill="url(#nucPurple)"/>
+            <text x="482" y="174" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">Linfócito</text>
+            <text x="482" y="190" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0369a1">Imunidade Específica</text>
+            <text x="482" y="204" text-anchor="middle" font-size="9" fill="#475569">Linfócitos B e T</text>
+
+            <!-- 5. Monócito (núcleo em ferradura/reniforme) -->
+            <circle cx="604" cy="112" r="44" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+            <path d="M588 89 C572 98, 572 126, 590 134 C605 140, 617 131, 612 120 C607 113, 607 109, 615 101 C621 91, 603 81, 588 89 Z" fill="url(#nucPurple)"/>
+            <text x="604" y="174" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">Monócito</text>
+            <text x="604" y="190" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0369a1">Forma Macrófagos</text>
+            <text x="604" y="204" text-anchor="middle" font-size="9" fill="#475569">Fagocitose tecidual</text>
+
+            <rect x="24" y="226" width="632" height="34" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="340" y="247" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e293b">
+              Revisão das anotações: Granulócitos = BEN (Basófilo, Eosinófilo, Neutrófilo)  •  Agranulócitos = LM (Linfócito, Monócito)
+            </text>
+          </svg>
+        `
+      },
+      hemacias: {
+        title: 'Hematopoiese na Medula Óssea e Maturação da Hemácia',
+        caption: 'Eritroblasto nucleado → expulsão do núcleo e perda de organelas → hemácia madura bicôncava e anucleada.',
+        svg: `
+          <svg viewBox="0 0 680 250" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="marrowBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fff1f2"/>
+                <stop offset="100%" stop-color="#ffe4e6"/>
+              </linearGradient>
+              <radialGradient id="rbcMature" cx="38%" cy="32%" r="68%">
+                <stop offset="0%" stop-color="#fb7185"/>
+                <stop offset="48%" stop-color="#dc2626"/>
+                <stop offset="88%" stop-color="#991b1b"/>
+                <stop offset="100%" stop-color="#7f1d1d"/>
+              </radialGradient>
+              <radialGradient id="rbcConcavity" cx="50%" cy="50%" r="55%">
+                <stop offset="0%" stop-color="#7f1d1d" stop-opacity="0.55"/>
+                <stop offset="100%" stop-color="#dc2626" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="nucDark" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#6d28d9"/>
+                <stop offset="70%" stop-color="#311042"/>
+              </radialGradient>
+            </defs>
+
+            <rect width="680" height="250" rx="14" fill="url(#marrowBg)"/>
+            <text x="340" y="25" text-anchor="middle" font-size="12" font-weight="800" fill="#881337">
+              HEMATOPOIESE (MEDULA ÓSSEA): ELIMINAÇÃO DO NÚCLEO E PERDA DE ORGANELAS
+            </text>
+
+            <!-- 1. Eritroblasto inicial -->
+            <circle cx="82" cy="116" r="37" fill="#fecdd3" stroke="#be123c" stroke-width="2.2"/>
+            <circle cx="82" cy="116" r="19" fill="url(#nucDark)"/>
+            <!-- organela (mitocôndria) -->
+            <ellipse cx="62" cy="96" rx="5.5" ry="3" fill="#f59e0b" transform="rotate(-25 62 96)"/>
+            <text x="82" y="175" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">1. Precursor</text>
+            <text x="82" y="190" text-anchor="middle" font-size="9.5" fill="#475569">Núcleo + organelas</text>
+
+            <path d="M128 116 L158 116" stroke="#be123c" stroke-width="3"/>
+            <polygon points="166,116 156,110 156,122" fill="#be123c"/>
+
+            <!-- 2. Condensação nuclear -->
+            <circle cx="218" cy="116" r="35" fill="#fda4af" stroke="#be123c" stroke-width="2.2"/>
+            <circle cx="218" cy="116" r="12.5" fill="url(#nucDark)"/>
+            <text x="218" y="175" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">2. Condensação</text>
+            <text x="218" y="190" text-anchor="middle" font-size="9.5" fill="#475569">Núcleo compacta</text>
+
+            <path d="M262 116 L292 116" stroke="#be123c" stroke-width="3"/>
+            <polygon points="300,116 290,110 290,122" fill="#be123c"/>
+
+            <!-- 3. Expulsão do núcleo -->
+            <circle cx="354" cy="120" r="34" fill="#fb7185" stroke="#9f1239" stroke-width="2.2"/>
+            <circle cx="386" cy="72" r="12" fill="url(#nucDark)" stroke="#ffffff" stroke-width="2"/>
+            <path d="M366 94 L377 81" stroke="#881337" stroke-width="2.2" stroke-dasharray="3 2"/>
+            <text x="415" y="72" font-size="10" font-weight="800" fill="#881337">Elimina núcleo</text>
+            <text x="415" y="86" font-size="9.5" font-weight="700" fill="#9f1239">& perde organelas</text>
+            <text x="354" y="175" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">3. Maturação</text>
+            <text x="354" y="190" text-anchor="middle" font-size="9.5" fill="#475569">Sem organelas</text>
+
+            <path d="M402 120 L446 120" stroke="#be123c" stroke-width="3"/>
+            <polygon points="454,120 444,114 444,126" fill="#be123c"/>
+
+            <!-- 4. Hemácia madura bicôncava e anucleada -->
+            <g filter="url(#softShadow)">
+              <ellipse cx="556" cy="118" rx="74" ry="44" fill="url(#rbcMature)" stroke="#7f1d1d" stroke-width="2.5"/>
+              <ellipse cx="556" cy="118" rx="40" ry="20" fill="url(#rbcConcavity)"/>
+            </g>
+            <text x="556" y="122" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">Sem Núcleo</text>
+            <text x="556" y="175" text-anchor="middle" font-size="11.5" font-weight="800" fill="#881337">4. Hemácia Madura</text>
+            <text x="556" y="190" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9f1239">Anucleada • Disco bicôncavo</text>
+
+            <rect x="24" y="210" width="632" height="28" rx="8" fill="#ffffff" stroke="#fecdd3"/>
+            <text x="340" y="228" text-anchor="middle" font-size="10" font-weight="700" fill="#881337">
+              A ausência de núcleo e organelas maximiza o transporte de O₂ e CO₂ pela hemoglobina.
+            </text>
+          </svg>
+        `
+      },
+      glia: {
+        title: 'Neuro-histologia: Micróglia, Oligodendrócito e Célula de Schwann',
+        caption: 'Micróglia em vigilância/fagocitose no SNC; oligodendrócito mielinizando vários axônios no SNC; célula de Schwann no SNP.',
+        svg: `
+          <svg viewBox="0 0 680 275" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="myelinSheath" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fde68a"/>
+                <stop offset="50%" stop-color="#f59e0b"/>
+                <stop offset="100%" stop-color="#b45309"/>
+              </linearGradient>
+              <radialGradient id="microSoma" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#c084fc"/>
+                <stop offset="65%" stop-color="#7e22ce"/>
+                <stop offset="100%" stop-color="#3b0764"/>
+              </radialGradient>
+            </defs>
+
+            <rect width="680" height="275" rx="14" fill="#faf5ff"/>
+
+            <!-- Painel 1: Micróglia -->
+            <rect x="14" y="14" width="210" height="247" rx="12" fill="#ffffff" stroke="#d8b4fe" stroke-width="1.8"/>
+            <text x="119" y="34" text-anchor="middle" font-size="11.5" font-weight="800" fill="#6b21a8">MICRÓGLIA (SNC)</text>
+
+            <!-- Prolongamentos finos ramificados -->
+            <path d="M119 102 L94 74 L78 78 M94 74 L86 58 M119 102 L146 72 L164 76 M146 72 L152 56 M88 106 L56 96 L42 104 M56 96 L48 82 M150 106 L184 96 L198 105 M184 96 L192 82 M119 118 L92 146 L76 144 M119 118 L146 146 L164 144"
+                  stroke="#9333ea" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <ellipse cx="119" cy="108" rx="26" ry="18" fill="url(#microSoma)" stroke="#4c1d95" stroke-width="1.8"/>
+            <ellipse cx="119" cy="108" rx="9" ry="6" fill="#2e1065"/>
+            <!-- Detrito celular sendo fagocitado -->
+            <circle cx="62" cy="134" r="6" fill="#f87171" stroke="#991b1b" stroke-width="1.2"/>
+            <text x="119" y="182" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">Vigilância e Fagocitose</text>
+            <text x="119" y="198" text-anchor="middle" font-size="9.5" font-weight="700" fill="#7e22ce">Remove resíduos após lesão</text>
+            <text x="119" y="213" text-anchor="middle" font-size="9" fill="#475569">Defesa imune do SNC</text>
+
+            <!-- Painel 2: Oligodendrócito (SNC) -->
+            <rect x="235" y="14" width="210" height="247" rx="12" fill="#ffffff" stroke="#93c5fd" stroke-width="1.8"/>
+            <text x="340" y="34" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">OLIGODENDRÓCITO (SNC)</text>
+
+            <!-- Axônios paralelos -->
+            <line x1="248" y1="118" x2="432" y2="118" stroke="#64748b" stroke-width="4"/>
+            <line x1="248" y1="146" x2="432" y2="146" stroke="#64748b" stroke-width="4"/>
+
+            <!-- Bainhas de mielina com Nódulo de Ranvier -->
+            <rect x="262" y="111" width="54" height="14" rx="6" fill="url(#myelinSheath)" stroke="#92400e" stroke-width="1.2"/>
+            <rect x="358" y="111" width="56" height="14" rx="6" fill="url(#myelinSheath)" stroke="#92400e" stroke-width="1.2"/>
+            <rect x="266" y="139" width="54" height="14" rx="6" fill="url(#myelinSheath)" stroke="#92400e" stroke-width="1.2"/>
+            <rect x="358" y="139" width="56" height="14" rx="6" fill="url(#myelinSheath)" stroke="#92400e" stroke-width="1.2"/>
+
+            <!-- Corpo celular do oligodendrócito enviando braços -->
+            <path d="M340 76 L292 111 M340 76 L386 111 M340 76 L296 139 M340 76 L386 139" stroke="#2563eb" stroke-width="3"/>
+            <circle cx="340" cy="72" r="14" fill="#3b82f6" stroke="#1e3a8a" stroke-width="1.8"/>
+            <circle cx="340" cy="72" r="6" fill="#1e3a8a"/>
+
+            <text x="340" y="182" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">Mielina no SNC</text>
+            <text x="340" y="198" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8">Vários axônios por célula</text>
+            <text x="340" y="213" text-anchor="middle" font-size="9" fill="#475569">Nódulos de Ranvier expostos</text>
+
+            <!-- Painel 3: Célula de Schwann (SNP) -->
+            <rect x="456" y="14" width="210" height="247" rx="12" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.8"/>
+            <text x="561" y="34" text-anchor="middle" font-size="11.5" font-weight="800" fill="#047857">CÉLULA DE SCHWANN (SNP)</text>
+
+            <line x1="468" y1="114" x2="654" y2="114" stroke="#64748b" stroke-width="4.5"/>
+            <!-- Segmento 1 -->
+            <rect x="480" y="102" width="66" height="24" rx="11" fill="url(#myelinSheath)" stroke="#92400e" stroke-width="1.4"/>
+            <ellipse cx="513" cy="105" rx="7" ry="3.5" fill="#064e3b"/>
+            <!-- Nódulo de Ranvier -->
+            <text x="554" y="94" text-anchor="middle" font-size="8.5" font-weight="800" fill="#b45309">Nódulo</text>
+            <!-- Segmento 2 -->
+            <rect x="562" y="102" width="66" height="24" rx="11" fill="url(#myelinSheath)" stroke="#92400e" stroke-width="1.4"/>
+            <ellipse cx="595" cy="105" rx="7" ry="3.5" fill="#064e3b"/>
+
+            <text x="561" y="182" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">Mielina no SNP</text>
+            <text x="561" y="198" text-anchor="middle" font-size="9.5" font-weight="700" fill="#047857">1 célula por segmento</text>
+            <text x="561" y="213" text-anchor="middle" font-size="9" fill="#475569">Núcleo periférico na bainha</text>
+          </svg>
+        `
+      },
+      sna: {
+        title: 'Sistema Nervoso Autônomo: Simpático vs. Parassimpático',
+        caption: 'Vias autônomas eferentes sobre órgãos efetores: Simpático ("luta ou fuga") e Parassimpático ("repouso e digestão").',
+        svg: `
+          <svg viewBox="0 0 680 265" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="sympCard" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fff7ed"/>
+                <stop offset="100%" stop-color="#ffedd5"/>
+              </linearGradient>
+              <linearGradient id="paraCard" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ecfeff"/>
+                <stop offset="100%" stop-color="#cffafe"/>
+              </linearGradient>
+            </defs>
+
+            <rect width="680" height="265" rx="14" fill="#f8fafc"/>
+
+            <!-- Simpático -->
+            <rect x="14" y="14" width="318" height="237" rx="12" fill="url(#sympCard)" stroke="#fb923c" stroke-width="2"/>
+            <text x="173" y="35" text-anchor="middle" font-size="12" font-weight="800" fill="#c2410c">SIMPÁTICO ("Luta ou Fuga")</text>
+            <text x="173" y="51" text-anchor="middle" font-size="10" font-weight="700" fill="#9a3412">Eixo Toracolombar • Fibras pós-ganglionares (Noradrenalina)</text>
+
+            <!-- Pupila dilatada -->
+            <circle cx="52" cy="88" r="16" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+            <circle cx="52" cy="88" r="10" fill="#0f172a"/>
+            <text x="80" y="85" font-size="11" font-weight="800" fill="#0f172a">Midríase (Pupila dilatada)</text>
+            <text x="80" y="99" font-size="9.5" fill="#475569">Aumenta campo visual em alerta</text>
+
+            <!-- Coração -->
+            <path d="M52 136 C41 124, 32 134, 52 149 C72 134, 63 124, 52 136 Z" fill="#dc2626"/>
+            <text x="80" y="137" font-size="11" font-weight="800" fill="#0f172a">Taquicardia (↑ Frequência cardíaca)</text>
+            <text x="80" y="151" font-size="9.5" fill="#475569">↑ Débito cardíaco e pressão</text>
+
+            <!-- Brônquios e Intestino -->
+            <path d="M52 178 L52 192 M52 186 L43 196 M52 186 L61 196" stroke="#ea580c" stroke-width="3" stroke-linecap="round"/>
+            <text x="80" y="185" font-size="11" font-weight="800" fill="#0f172a">Broncodilatação</text>
+            <text x="80" y="199" font-size="9.5" fill="#475569">Inibe digestão • Libera glicose</text>
+
+            <!-- Parassimpático -->
+            <rect x="348" y="14" width="318" height="237" rx="12" fill="url(#paraCard)" stroke="#22d3ee" stroke-width="2"/>
+            <text x="507" y="35" text-anchor="middle" font-size="12" font-weight="800" fill="#0e7490">PARASSIMPÁTICO ("Repouso e Digestão")</text>
+            <text x="507" y="51" text-anchor="middle" font-size="10" font-weight="700" fill="#155e75">Eixo Craniosacral / Nervo Vago • Acetilcolina</text>
+
+            <!-- Pupila contraída -->
+            <circle cx="386" cy="88" r="16" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+            <circle cx="386" cy="88" r="4" fill="#0f172a"/>
+            <text x="414" y="85" font-size="11" font-weight="800" fill="#0f172a">Miose (Pupila contraída)</text>
+            <text x="414" y="99" font-size="9.5" fill="#475569">Protege retina em repouso</text>
+
+            <!-- Coração -->
+            <path d="M386 136 C376 126, 368 134, 386 148 C404 134, 396 126, 386 136 Z" fill="#0284c7"/>
+            <text x="414" y="137" font-size="11" font-weight="800" fill="#0f172a">Bradicardia (↓ Frequência cardíaca)</text>
+            <text x="414" y="151" font-size="9.5" fill="#475569">Moderação vagal do ritmo</text>
+
+            <!-- Brônquios e Trato Digestório -->
+            <path d="M386 178 L386 192 M386 186 L379 194 M386 186 L393 194" stroke="#0891b2" stroke-width="3" stroke-linecap="round"/>
+            <text x="414" y="185" font-size="11" font-weight="800" fill="#0f172a">Broncoconstrição</text>
+            <text x="414" y="199" font-size="9.5" fill="#475569">Estimula peristaltismo e digestão</text>
+
+            <rect x="26" y="216" width="628" height="26" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
+            <text x="340" y="233" text-anchor="middle" font-size="10" font-weight="700" fill="#1e293b">
+              Ação antagônica e complementar: Simpático prepara para esforço; Parassimpático restaura e conserva energia.
+            </text>
+          </svg>
+        `
+      },
+      coracao: {
+        title: 'Anatomia Cardíaca Realista e Circulação Sanguínea Completa',
+        caption: '4 câmaras, septo interventricular, valvas, parede ventricular esquerda mais espessa, aorta, veias cavas e vasos pulmonares.',
+        svg: `
+          <svg viewBox="0 0 680 295" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="myoRight" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#93c5fd"/>
+                <stop offset="65%" stop-color="#2563eb"/>
+                <stop offset="100%" stop-color="#1e3a8a"/>
+              </linearGradient>
+              <linearGradient id="myoLeft" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fca5a5"/>
+                <stop offset="60%" stop-color="#dc2626"/>
+                <stop offset="100%" stop-color="#7f1d1d"/>
+              </linearGradient>
+              <linearGradient id="aortaGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#991b1b"/>
+                <stop offset="45%" stop-color="#ef4444"/>
+                <stop offset="100%" stop-color="#7f1d1d"/>
+              </linearGradient>
+              <linearGradient id="pulmArtGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#1e40af"/>
+                <stop offset="45%" stop-color="#3b82f6"/>
+                <stop offset="100%" stop-color="#1d4ed8"/>
+              </linearGradient>
+              <filter id="heartShadow" x="-10%" y="-10%" width="120%" height="120%">
+                <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.18"/>
+              </filter>
+            </defs>
+
+            <rect width="680" height="295" rx="14" fill="#f8fafc"/>
+
+            <!-- Veias Cavas (superior e inferior) -->
+            <rect x="212" y="18" width="24" height="66" rx="6" fill="url(#pulmArtGrad)"/>
+            <rect x="212" y="216" width="24" height="36" rx="5" fill="url(#pulmArtGrad)"/>
+            <text x="202" y="42" text-anchor="end" font-size="10.5" font-weight="800" fill="#1e3a8a">Veias Cavas</text>
+            <text x="202" y="55" text-anchor="end" font-size="9" fill="#475569">(Sangue venoso)</text>
+
+            <!-- Tronco / Artéria Pulmonar -->
+            <path d="M278 145 L278 36 L236 36" fill="none" stroke="url(#pulmArtGrad)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="292" y="34" font-size="10.5" font-weight="800" fill="#1d4ed8">Artéria Pulmonar ➔ Pulmões</text>
+
+            <!-- Arco da Aorta -->
+            <path d="M358 145 L358 58 C358 34, 424 34, 424 66" fill="none" stroke="url(#aortaGrad)" stroke-width="20" stroke-linecap="round"/>
+            <text x="442" y="58" font-size="11" font-weight="800" fill="#991b1b">Artéria Aorta ➔ Corpo</text>
+
+            <!-- Veias Pulmonares -->
+            <rect x="422" y="98" width="54" height="18" rx="6" fill="url(#aortaGrad)"/>
+            <text x="484" y="106" font-size="10.5" font-weight="800" fill="#991b1b">Veias Pulmonares</text>
+            <text x="484" y="119" font-size="9" fill="#475569">(Sangue arterial)</text>
+
+            <!-- Contorno Anatômico do Coração com Miocárdio -->
+            <g filter="url(#heartShadow)">
+              <!-- Lado Direito -->
+              <path d="M192 84 L326 84 L326 254 C256 254, 192 208, 192 148 Z" fill="#dbeafe" stroke="url(#myoRight)" stroke-width="7"/>
+              <!-- Lado Esquerdo (parede do VE mais espessa para bombear ao corpo) -->
+              <path d="M326 84 L446 84 L446 148 C446 208, 392 254, 326 254 Z" fill="#fee2e2" stroke="url(#myoLeft)" stroke-width="10"/>
+            </g>
+
+            <!-- Septo interventricular -->
+            <line x1="326" y1="84" x2="326" y2="254" stroke="#7f1d1d" stroke-width="6"/>
+
+            <!-- Valvas atrioventriculares -->
+            <line x1="196" y1="148" x2="246" y2="158" stroke="#1e3a8a" stroke-width="4" stroke-linecap="round"/>
+            <line x1="322" y1="148" x2="274" y2="158" stroke="#1e3a8a" stroke-width="4" stroke-linecap="round"/>
+            <line x1="330" y1="148" x2="374" y2="158" stroke="#7f1d1d" stroke-width="4" stroke-linecap="round"/>
+            <line x1="442" y1="148" x2="398" y2="158" stroke="#7f1d1d" stroke-width="4" stroke-linecap="round"/>
+
+            <!-- Rótulos das Câmaras -->
+            <text x="256" y="118" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">AD</text>
+            <text x="256" y="132" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e40af">Átrio Direito</text>
+
+            <text x="262" y="202" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">VD</text>
+            <text x="262" y="216" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e40af">Ventrículo Dir.</text>
+
+            <text x="388" y="118" text-anchor="middle" font-size="13" font-weight="800" fill="#7f1d1d">AE</text>
+            <text x="388" y="132" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">Átrio Esquerdo</text>
+
+            <text x="382" y="202" text-anchor="middle" font-size="13" font-weight="800" fill="#7f1d1d">VE</text>
+            <text x="382" y="216" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">Ventrículo Esq.</text>
+            <text x="382" y="229" text-anchor="middle" font-size="8.5" font-weight="700" fill="#b91c1c">(Parede mais espessa)</text>
+
+            <text x="180" y="164" text-anchor="end" font-size="10" font-weight="800" fill="#1e3a8a">Valva Tricúspide ➔</text>
+            <text x="458" y="164" text-anchor="start" font-size="10" font-weight="800" fill="#7f1d1d">⬅ Valva Mitral</text>
+
+            <!-- Barra Inferior de Circuitos -->
+            <rect x="18" y="261" width="644" height="24" rx="7" fill="#e2e8f0"/>
+            <text x="340" y="277" text-anchor="middle" font-size="9.8" font-weight="800" fill="#0f172a">
+              Pequena: VD → Art. Pulmonar → Pulmões → Veias Pulm. → AE   |   Grande: VE → Aorta → Corpo → Veias Cavas → AD
+            </text>
+          </svg>
+        `
+      },
+      respiracao: {
+        title: 'Alvéolo Pulmonar (Hematose) e Mecânica Respiratória',
+        caption: 'Saco alveolar com pneumócitos, rede capilar trocando O₂ e CO₂, e mecânica do diafragma na inspiração e expiração.',
+        svg: `
+          <svg viewBox="0 0 680 275" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="alvLumen" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ecfdf5"/>
+                <stop offset="100%" stop-color="#d1fae5"/>
+              </linearGradient>
+              <linearGradient id="capBlend" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#2563eb"/>
+                <stop offset="50%" stop-color="#7c3aed"/>
+                <stop offset="100%" stop-color="#dc2626"/>
+              </linearGradient>
+              <linearGradient id="lungInflated" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#bae6fd"/>
+                <stop offset="100%" stop-color="#38bdf8"/>
+              </linearGradient>
+            </defs>
+
+            <rect width="680" height="275" rx="14" fill="#f8fafc"/>
+
+            <!-- Esquerda: Alvéolo Pulmonar e Hematose -->
+            <rect x="14" y="14" width="320" height="247" rx="12" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.8"/>
+            <text x="174" y="34" text-anchor="middle" font-size="11.5" font-weight="800" fill="#047857">ALVÉOLO PULMONAR & HEMATOSE</text>
+
+            <!-- Bronquíolo e alvéolo -->
+            <path d="M158 46 L158 76 C112 82, 92 126, 118 158 C144 186, 204 186, 230 158 C256 126, 236 82, 190 76 L190 46"
+                  fill="url(#alvLumen)" stroke="#059669" stroke-width="3.2"/>
+            <!-- Pneumócitos tipo II (cuboides com surfactante) -->
+            <rect x="116" y="114" width="11" height="9" rx="2" fill="#34d399" stroke="#065f46" stroke-width="1.2"/>
+            <rect x="220" y="114" width="11" height="9" rx="2" fill="#34d399" stroke="#065f46" stroke-width="1.2"/>
+            <text x="174" y="112" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46">Ar Alveolar</text>
+            <text x="174" y="127" text-anchor="middle" font-size="10" font-weight="700" fill="#047857">(Rico em O₂)</text>
+
+            <!-- Capilar sanguíneo envolvente -->
+            <path d="M42 198 Q174 216 306 198" fill="none" stroke="url(#capBlend)" stroke-width="19" stroke-linecap="round"/>
+
+            <!-- Difusão O2 para o sangue -->
+            <path d="M148 148 L148 190" stroke="#dc2626" stroke-width="3.2"/>
+            <polygon points="148,198 142,187 154,187" fill="#dc2626"/>
+            <text x="122" y="172" font-size="11" font-weight="800" fill="#dc2626">O₂</text>
+
+            <!-- Difusão CO2 para o alvéolo -->
+            <path d="M198 194 L198 152" stroke="#1d4ed8" stroke-width="3.2"/>
+            <polygon points="198,144 192,155 204,155" fill="#1d4ed8"/>
+            <text x="206" y="172" font-size="11" font-weight="800" fill="#1d4ed8">CO₂</text>
+
+            <text x="68" y="232" font-size="10" font-weight="800" fill="#1d4ed8">Sangue Venoso</text>
+            <text x="218" y="232" font-size="10" font-weight="800" fill="#b91c1c">Sangue Arterial</text>
+            <text x="174" y="250" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">
+              Pneumócitos tipo I e II + surfactante • Troca por difusão
+            </text>
+
+            <!-- Direita: Mecânica Respiratória -->
+            <rect x="346" y="14" width="320" height="247" rx="12" fill="#ffffff" stroke="#93c5fd" stroke-width="1.8"/>
+            <text x="506" y="34" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">MECÂNICA DA RESPIRAÇÃO</text>
+
+            <!-- Inspiração -->
+            <rect x="360" y="48" width="138" height="198" rx="10" fill="#f0f9ff" stroke="#7dd3fc"/>
+            <text x="429" y="68" text-anchor="middle" font-size="11" font-weight="800" fill="#0369a1">INSPIRAÇÃO</text>
+            <text x="429" y="83" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0284c7">Ar entra nos pulmões</text>
+            <path d="M392 96 C378 118, 378 152, 388 172 L470 172 C480 152, 480 118, 466 96 Z"
+                  fill="url(#lungInflated)" stroke="#0284c7" stroke-width="2.2"/>
+            <!-- Diafragma contraído (rebaixado) -->
+            <path d="M388 172 Q429 186 470 172" fill="none" stroke="#be123c" stroke-width="4.5"/>
+            <path d="M429 178 L429 193" stroke="#be123c" stroke-width="2.5"/>
+            <polygon points="429,198 424,190 434,190" fill="#be123c"/>
+            <text x="429" y="212" text-anchor="middle" font-size="9.5" font-weight="800" fill="#be123c">Diafragma contrai e desce</text>
+            <text x="429" y="226" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">↑ Volume • ↓ Pressão</text>
+
+            <!-- Expiração -->
+            <rect x="514" y="48" width="138" height="198" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="583" y="68" text-anchor="middle" font-size="11" font-weight="800" fill="#334155">EXPIRAÇÃO</text>
+            <text x="583" y="83" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">Ar sai dos pulmões</text>
+            <path d="M552 100 C542 120, 542 148, 550 166 L616 166 C624 148, 624 120, 614 100 Z"
+                  fill="#e2e8f0" stroke="#64748b" stroke-width="2.2"/>
+            <!-- Diafragma relaxado (em cúpula) -->
+            <path d="M550 166 Q583 142 616 166" fill="none" stroke="#be123c" stroke-width="4.5"/>
+            <path d="M583 158 L583 143" stroke="#be123c" stroke-width="2.5"/>
+            <polygon points="583,138 578,146 588,146" fill="#be123c"/>
+            <text x="583" y="212" text-anchor="middle" font-size="9.5" font-weight="800" fill="#be123c">Diafragma relaxa e sobe</text>
+            <text x="583" y="226" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">↓ Volume • ↑ Pressão</text>
+          </svg>
+        `
+      }
+    };
+
+    // =========================================================================
+    // 2. MÓDULOS DO GUIA DE ESTUDO (8 TÓPICOS COMPLETOS)
     // =========================================================================
     const studyModules = [
       {
-        id: 'membrana',
+        id: 'membrana-colesterol',
+        diagramKey: 'membrana',
         category: 'Citologia • Imagem 1',
-        title: 'Membrana Plasmática e Papel do Colesterol',
+        title: 'Membrana Plasmática, Colesterol e Transporte',
         badgeColor: 'bg-sky-50 text-sky-700 border-sky-200',
-        summary: 'Estrutura em bicamada fosfolipídica (Modelo Mosaico Fluido), regulação da fluidez pelo colesterol e mecanismos de transporte.',
+        summary: 'Estrutura em bicamada fosfolipídica, papel regulador do colesterol na fluidez/estabilidade e transportes passivo e ativo.',
         content: `
           <div class="space-y-3 text-sm text-slate-700 leading-relaxed">
             <div class="p-3 bg-slate-50 rounded-xl border border-slate-200/80">
-              <h4 class="font-bold text-slate-900 mb-1">1. Estrutura da Membrana (Modelo Mosaico Fluido)</h4>
-              <p>Composta por uma <strong>bicamada fosfolipídica</strong> anfipática (cabeças hidrofílicas voltadas para fora/dentro e caudas hidrofóbicas no interior), associada a <strong>proteínas</strong> (integrais e periféricas), <strong>glicídios</strong> (glicocálix) e <strong>colesterol</strong> (exclusivo de células animais).</p>
+              <h4 class="font-bold text-slate-900 mb-1">1. Estrutura da Membrana (Mosaico Fluido)</h4>
+              <p>Formada por uma <strong>bicamada fosfolipídica</strong> anfipática (cabeças polares hidrofílicas voltadas para os meios aquosos e caudas apolares hidrofóbicas no centro), associada a <strong>proteínas</strong> (integrais/transmembrana e periféricas) e glicídios.</p>
             </div>
-            <div class="p-3 bg-amber-50/70 rounded-xl border border-amber-200/80">
-              <h4 class="font-bold text-amber-900 mb-1">2. Papel do Colesterol na Bicamada</h4>
-              <p>O colesterol atua como um <strong>tampão de fluidez</strong>, modulando a estabilidade mecânica da membrana conforme a temperatura:</p>
+            <div class="p-3 bg-amber-50/80 rounded-xl border border-amber-200">
+              <h4 class="font-bold text-amber-950 mb-1">2. Papel do Colesterol na Bicamada</h4>
+              <p>O colesterol atua como <strong>regulador de fluidez e estabilidade</strong>:</p>
               <ul class="list-disc pl-5 mt-1 space-y-1 text-xs sm:text-sm">
-                <li><strong>Em altas temperaturas:</strong> restringe o movimento excessivo dos fosfolipídios, reduzindo a fluidez e evitando que a membrana se torne líquida demais.</li>
-                <li><strong>Em baixas temperaturas:</strong> impede o empacotamento rígido das caudas lipídicas, mantendo a fluidez e evitando a solidificação.</li>
+                <li><strong>Temperaturas elevadas:</strong> restringe a movimentação excessiva dos fosfolipídios, conferindo estabilidade e evitando fluidez excessiva.</li>
+                <li><strong>Temperaturas baixas:</strong> impede o empacotamento rígido das caudas lipídicas, mantendo a fluidez da membrana.</li>
               </ul>
             </div>
             <div class="p-3 bg-slate-50 rounded-xl border border-slate-200/80">
               <h4 class="font-bold text-slate-900 mb-1">3. Mecanismos de Transporte</h4>
               <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm">
-                <li><strong>Transporte Passivo (sem gasto de ATP):</strong> ocorre a favor do gradiente de concentração (do meio mais concentrado para o menos concentrado). Inclui <em>difusão simples</em> (gases como O₂ e CO₂), <em>difusão facilitada</em> (via proteínas canais ou carreadoras) e <em>osmose</em> (passagem de água).</li>
-                <li><strong>Transporte Ativo (com gasto de ATP):</strong> ocorre contra o gradiente de concentração, mediado por bombas proteicas (ex.: Bomba de Na⁺/K⁺).</li>
+                <li><strong>Passivo (sem gasto de ATP):</strong> a favor do gradiente de concentração — <em>difusão simples</em> (O₂, CO₂), <em>difusão facilitada</em> (proteínas canais/carreadoras) e <em>osmose</em> (água).</li>
+                <li><strong>Ativo (com gasto de ATP):</strong> contra o gradiente de concentração, mediado por bombas proteicas.</li>
               </ul>
             </div>
           </div>
         `
       },
       {
-        id: 'bomba-na-k',
+        id: 'bomba-sodio-potassio',
+        diagramKey: 'bombaNaK',
         category: 'Citologia & Fisiologia • Imagem 1',
         title: 'Bomba de Sódio e Potássio (Na⁺/K⁺ ATPase)',
         badgeColor: 'bg-indigo-50 text-indigo-700 border-indigo-200',
-        summary: 'Transporte ativo primário com hidrólise de ATP: 3 íons Na⁺ para fora e 2 íons K⁺ para dentro.',
+        summary: 'Transporte ativo primário dependente de ATP: 3 íons Na⁺ para fora e 2 íons K⁺ para dentro.',
         content: `
           <div class="space-y-3 text-sm text-slate-700 leading-relaxed">
-            <p>Para preservar a diferença de concentração iônica entre o meio intracelular e o extracelular, a célula utiliza uma proteína transmembrana enzimática (<strong>Na⁺/K⁺ ATPase</strong>) que hidrolisa <strong>ATP</strong>.</p>
+            <p>Para preservar os gradientes de concentração entre os meios intracelular e extracelular, a célula utiliza uma proteína transmembrana que hidrolisa <strong>ATP</strong> (transporte ativo primário):</p>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div class="p-3 rounded-xl bg-rose-50 border border-rose-200">
-                <span class="text-xs font-extrabold uppercase text-rose-700">Efluxo (Para Fora)</span>
+                <span class="text-xs font-extrabold uppercase text-rose-700">Para Fora da Célula</span>
                 <p class="text-base font-bold text-rose-950 mt-0.5">3 íons de Sódio (3 Na⁺)</p>
-                <p class="text-xs text-rose-800 mt-0.5">Mantém o Na⁺ mais concentrado no meio extracelular.</p>
+                <p class="text-xs text-rose-800 mt-0.5">Mantém maior concentração de Na⁺ no meio extracelular.</p>
               </div>
               <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
-                <span class="text-xs font-extrabold uppercase text-emerald-700">Influxo (Para Dentro)</span>
+                <span class="text-xs font-extrabold uppercase text-emerald-700">Para Dentro da Célula</span>
                 <p class="text-base font-bold text-emerald-950 mt-0.5">2 íons de Potássio (2 K⁺)</p>
-                <p class="text-xs text-emerald-800 mt-0.5">Mantém o K⁺ mais concentrado no meio intracelular.</p>
+                <p class="text-xs text-emerald-800 mt-0.5">Mantém maior concentração de K⁺ no meio intracelular.</p>
               </div>
             </div>
             <p class="text-xs sm:text-sm bg-slate-50 p-3 rounded-xl border border-slate-200">
-              <strong>Importância fisiológica:</strong> Como saem 3 cargas positivas e entram apenas 2 por ciclo, a bomba é <em>eletrogênica</em>, ajudando a manter o <strong>potencial de repouso</strong> da membrana (essencial para impulsos nervosos e contração muscular) e o equilíbrio osmótico celular.
+              <strong>Relevância:</strong> Preserva o gradiente eletroquímico, o volume osmótico celular e a excitabilidade de neurônios e fibras musculares.
             </p>
           </div>
         `
       },
       {
-        id: 'leucocitos-alergia',
+        id: 'celulas-defesa-alergia',
+        diagramKey: 'leucocitos',
         category: 'Histologia do Sangue • Imagem 1',
-        title: 'Células de Defesa (Leucócitos) e Reação Alérgica',
+        title: 'Células de Defesa, Siglas (BEN / LM) e Reação Alérgica',
         badgeColor: 'bg-rose-50 text-rose-700 border-rose-200',
-        summary: 'Neutrófilos contra bactérias, classificação corrigida (Granulócitos BEN e Agranulócitos LM) e basófilos na alergia.',
+        summary: 'Neutrófilos contra bactérias, granulócitos BEN, agranulócitos LM e basófilos liberando histamina na alergia.',
         content: `
           <div class="space-y-3 text-sm text-slate-700 leading-relaxed">
             <div class="p-3 bg-teal-50/80 rounded-xl border border-teal-200">
-              <h4 class="font-bold text-teal-950 mb-1">Clarificação das Anotações (Granulócitos vs. Agranulócitos)</h4>
-              <p class="text-xs sm:text-sm text-teal-900">Nas anotações constavam siglas abreviadas com leitura incerta. A classificação histológica exata dos glóbulos brancos (leucócitos) é:</p>
+              <h4 class="font-bold text-teal-950 mb-1">Esclarecimento das Siglas das Anotações</h4>
+              <p class="text-xs sm:text-sm text-teal-900">Os leucócitos (glóbulos brancos) dividem-se em dois grandes grupos:</p>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-2">
                 <div class="bg-white p-3 rounded-lg border border-teal-200">
-                  <span class="text-xs font-extrabold text-teal-700 uppercase">Granulócitos (Mnemônico: BEN)</span>
+                  <span class="text-xs font-extrabold text-teal-700 uppercase">Granulócitos — BEN</span>
                   <ul class="list-disc pl-4 mt-1 text-xs sm:text-sm space-y-0.5">
-                    <li><strong>B</strong>asófilos</li>
-                    <li><strong>E</strong>osinófilos</li>
-                    <li><strong>N</strong>eutrófilos</li>
+                    <li><strong>B</strong>asófilo</li>
+                    <li><strong>E</strong>osinófilo</li>
+                    <li><strong>N</strong>eutrófilo</li>
                   </ul>
-                  <p class="text-[11px] text-slate-500 mt-1">Possuem grânulos específicos no citoplasma e núcleo lobulado.</p>
                 </div>
                 <div class="bg-white p-3 rounded-lg border border-teal-200">
-                  <span class="text-xs font-extrabold text-teal-700 uppercase">Agranulócitos (Mnemônico: LM)</span>
+                  <span class="text-xs font-extrabold text-teal-700 uppercase">Agranulócitos — LM</span>
                   <ul class="list-disc pl-4 mt-1 text-xs sm:text-sm space-y-0.5">
-                    <li><strong>L</strong>infócitos (B, T e NK)</li>
-                    <li><strong>M</strong>onócitos (originam macrófagos nos tecidos)</li>
+                    <li><strong>L</strong>infócito</li>
+                    <li><strong>M</strong>onócito</li>
                   </ul>
-                  <p class="text-[11px] text-slate-500 mt-1">Sem grânulos específicos; núcleo esférico ou reniforme.</p>
                 </div>
               </div>
             </div>
             <ul class="space-y-2 text-xs sm:text-sm">
               <li class="p-2.5 bg-slate-50 rounded-xl border border-slate-200">
-                <strong>Contra infecção bacteriana (Neutrófilos):</strong> São os leucócitos mais abundantes do sangue e a primeira linha de defesa rápida, atuando por <em>fagocitose</em> de bactérias (formam o pus).
+                <strong>Infecção bacteriana:</strong> O <strong>neutrófilo</strong> atua rapidamente na defesa contra bactérias por meio da <em>fagocitose</em>.
               </li>
               <li class="p-2.5 bg-slate-50 rounded-xl border border-slate-200">
-                <strong>Reação Alérgica (Basófilos):</strong> Durante reações alérgicas e inflamatórias, os <strong>basófilos</strong> (no sangue, análogos aos mastócitos nos tecidos) liberam mediadores inflamatórios, destacando-se a <strong>histamina</strong> (vasodilatação e aumento da permeabilidade vascular) e a <strong>heparina</strong> (anticoagulante).
+                <strong>Reação alérgica:</strong> Os <strong>basófilos</strong> participam das reações alérgicas liberando mediadores inflamatórios, como a <strong>histamina</strong>.
               </li>
             </ul>
           </div>
         `
       },
       {
-        id: 'hemacias',
+        id: 'hematopoiese-hemacias',
+        diagramKey: 'hemacias',
         category: 'Histologia & Hematologia • Imagem 1',
-        title: 'Formação e Maturação das Hemácias (Hematopoiese)',
+        title: 'Formação das Hemácias (Hematopoiese) e Maturação',
         badgeColor: 'bg-red-50 text-red-700 border-red-200',
-        summary: 'Hematopoiese (eritropoiese) na medula óssea vermelha, perda do núcleo e das organelas na maturação.',
+        summary: 'Hematopoiese na medula óssea, eliminação do núcleo e perda de organelas na formação da hemácia anucleada.',
         content: `
           <div class="space-y-3 text-sm text-slate-700 leading-relaxed">
             <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
-              <h4 class="font-bold text-slate-900 mb-1">Qual evento transforma células-tronco em hemácias?</h4>
-              <p>A <strong>Hematopoiese</strong> (mais especificamente a linhagem da <strong>Eritropoiese</strong>), que ocorre na <strong>medula óssea vermelha</strong> a partir de células-tronco hematopoiéticas multipotentes, estimuladas pelo hormônio <em>eritropoietina</em>.</p>
+              <h4 class="font-bold text-slate-900 mb-1">Evento que origina as hemácias</h4>
+              <p>A <strong>hematopoiese</strong> (linhagem da <em>eritropoiese</em>), que ocorre na <strong>medula óssea vermelha</strong>, transformando células precursoras em hemácias.</p>
             </div>
-            <div class="p-3 bg-red-50/70 rounded-xl border border-red-200">
-              <h4 class="font-bold text-red-950 mb-1">Modificações Morfológicas da Hemácia Madura (Eritrócito)</h4>
+            <div class="p-3 bg-red-50/80 rounded-xl border border-red-200">
+              <h4 class="font-bold text-red-950 mb-1">Características da Hemácia Madura</h4>
               <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-red-950">
-                <li><strong>Eliminação do núcleo:</strong> nos mamíferos, a hemácia expulsa seu núcleo durante a maturação (tornando-se <em>anucleada</em>).</li>
-                <li><strong>Perda das organelas:</strong> perde mitocôndrias, ribossomos e retículo endoplasmático (não consome o O₂ que transporta; gera energia por glicólise anaeróbia).</li>
-                <li><strong>Formato disco bicôncavo:</strong> maximiza a área de superfície para difusão gasosa e facilita a passagem pelos capilares estreitos, comportando milhões de moléculas de <strong>hemoglobina</strong>.</li>
+                <li><strong>Não possui núcleo:</strong> elimina o núcleo durante a maturação (célula <em>anucleada</em>).</li>
+                <li><strong>Perda de organelas:</strong> perde organelas celulares, otimizando o espaço para a <strong>hemoglobina</strong> (transporte de gases).</li>
+                <li><strong>Formato bicôncavo:</strong> aumenta a superfície de troca gasosa e a flexibilidade nos capilares.</li>
               </ul>
             </div>
           </div>
         `
       },
       {
-        id: 'tecido-nervoso-glia',
-        category: 'Histologia do Tecido Nervoso • Imagem 2',
-        title: 'Micróglia e Células da Glia (Neuróglia)',
+        id: 'microglia-celulas-glia',
+        diagramKey: 'glia',
+        category: 'Tecido Nervoso • Imagem 2',
+        title: 'Micróglia e Células da Glia',
         badgeColor: 'bg-purple-50 text-purple-700 border-purple-200',
-        summary: 'Fagocitose pela micróglia após lesão no SNC; mielinização por oligodendrócitos (SNC) e células de Schwann (SNP).',
+        summary: 'Micróglia na vigilância e fagocitose após lesão no SNC; oligodendrócito (SNC) e célula de Schwann (SNP).',
         content: `
           <div class="space-y-3 text-sm text-slate-700 leading-relaxed">
             <div class="p-3 bg-purple-50 rounded-xl border border-purple-200">
-              <h4 class="font-bold text-purple-950 mb-1">Pergunta-chave das anotações: Vigilância e Fagocitose no SNC</h4>
-              <p class="text-xs sm:text-sm text-purple-900">Após uma lesão no Sistema Nervoso Central (SNC), a célula ativada para vigilância imunológica e remoção de resíduos celulares por fagocitose é a <strong>Micróglia</strong> (macrófago residente do SNC, de origem mesodérmica/monocítica).</p>
+              <h4 class="font-bold text-purple-950 mb-1">Vigilância Imunológica e Fagocitose no SNC</h4>
+              <p class="text-xs sm:text-sm text-purple-900">Após uma lesão no Sistema Nervoso Central (SNC), a <strong>micróglia</strong> é ativada para exercer vigilância imunológica e remover resíduos celulares por <strong>fagocitose</strong>.</p>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
               <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
                 <h5 class="font-bold text-slate-900">Oligodendrócitos</h5>
-                <p class="mt-1">Produzem a <strong>bainha de mielina no SNC</strong> (encéfalo e medula espinal). Um único oligodendrócito pode mielinizar vários axônios simultaneamente.</p>
+                <p class="mt-1">Formam a <strong>bainha de mielina no SNC</strong> (encéfalo e medula espinal), podendo envolver vários axônios.</p>
               </div>
               <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
                 <h5 class="font-bold text-slate-900">Células de Schwann</h5>
-                <p class="mt-1">Produzem a <strong>bainha de mielina no SNP</strong> (nervos periféricos). Cada célula de Schwann envolve um único segmento de um axônio.</p>
-              </div>
-              <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
-                <h5 class="font-bold text-slate-900">Astrócitos</h5>
-                <p class="mt-1">Sustentação física e metabólica dos neurônios, regulação iônica e formação da <strong>barreira hematoencefálica</strong>.</p>
-              </div>
-              <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
-                <h5 class="font-bold text-slate-900">Células Ependimárias</h5>
-                <p class="mt-1">Revestem os ventrículos cerebrais e o canal central da medula, participando da produção e circulação do <strong>líquor (LCR)</strong>.</p>
+                <p class="mt-1">Formam a <strong>bainha de mielina no SNP</strong> (nervos periféricos), envolvendo um segmento de axônio por célula.</p>
               </div>
             </div>
           </div>
         `
       },
       {
-        id: 'sna',
-        category: 'Fisiologia • Conteúdos para Estudar (1)',
-        title: 'Sistema Nervoso Autônomo: Simpático vs. Parassimpático',
+        id: 'sistema-nervoso-autonomo',
+        diagramKey: 'sna',
+        category: 'Fisiologia • Conteúdo 1',
+        title: 'Sistema Nervoso Simpático e Parassimpático',
         badgeColor: 'bg-amber-50 text-amber-800 border-amber-200',
-        summary: 'Controle involuntário visceral: Simpático ("luta ou fuga") e Parassimpático ("repouso e digestão").',
+        summary: 'Respostas viscerais involuntárias: Simpático ("luta ou fuga") e Parassimpático ("repouso e digestão").',
         content: `
-          <div class="space-y-3 text-sm text-slate-700 leading-relaxed">
-            <p>O Sistema Nervoso Autônomo (SNA) regula funções viscerais involuntárias de forma antagônica e complementar:</p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
-              <div class="p-3.5 rounded-xl bg-orange-50 border border-orange-200">
-                <h4 class="font-extrabold text-orange-900">SNS — Simpático ("Luta ou Fuga")</h4>
-                <ul class="list-disc pl-4 mt-1.5 space-y-1 text-orange-950">
-                  <li><strong>Origem:</strong> Toracolombar.</li>
-                  <li><strong>Neurotransmissor pós-ganglionar:</strong> Noradrenalina (adrenérgico).</li>
-                  <li><strong>Efeitos:</strong> Taquicardia (aumenta batimentos), broncodilatação, midríase (dilata pupila), inibe digestão e libera glicose.</li>
-                </ul>
-              </div>
-              <div class="p-3.5 rounded-xl bg-cyan-50 border border-cyan-200">
-                <h4 class="font-extrabold text-cyan-900">SNP — Parassimpático ("Repouso e Digestão")</h4>
-                <ul class="list-disc pl-4 mt-1.5 space-y-1 text-cyan-950">
-                  <li><strong>Origem:</strong> Craniossacral (destaque para o Nervo Vago - X).</li>
-                  <li><strong>Neurotransmissor pós-ganglionar:</strong> Acetilcolina (colinérgico).</li>
-                  <li><strong>Efeitos:</strong> Bradicardia (reduz batimentos), broncoconstrição, miose (contrai pupila) e estimula peristaltismo e secreções digestivas.</li>
-                </ul>
-              </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-slate-700 leading-relaxed">
+            <div class="p-3.5 rounded-xl bg-orange-50 border border-orange-200">
+              <h4 class="font-extrabold text-orange-950">Simpático ("Luta ou Fuga")</h4>
+              <ul class="list-disc pl-4 mt-1.5 space-y-1 text-orange-900">
+                <li><strong>Neurotransmissor:</strong> Noradrenalina.</li>
+                <li>Aumenta a frequência cardíaca (taquicardia).</li>
+                <li>Promove broncodilatação e midríase (dilatação pupilar).</li>
+                <li>Inibe a atividade digestiva e estimula mobilização energética.</li>
+              </ul>
+            </div>
+            <div class="p-3.5 rounded-xl bg-cyan-50 border border-cyan-200">
+              <h4 class="font-extrabold text-cyan-950">Parassimpático ("Repouso e Digestão")</h4>
+              <ul class="list-disc pl-4 mt-1.5 space-y-1 text-cyan-900">
+                <li><strong>Neurotransmissor:</strong> Acetilcolina.</li>
+                <li>Reduz a frequência cardíaca (bradicardia).</li>
+                <li>Promove broncoconstrição e miose (contração pupilar).</li>
+                <li>Estimula peristaltismo e secreções digestivas.</li>
+              </ul>
             </div>
           </div>
         `
       },
       {
-        id: 'coracao-circulacao',
-        category: 'Anatomia e Fisiologia • Conteúdos (2, 3 e 4)',
+        id: 'coracao-e-circulacao',
+        diagramKey: 'coracao',
+        category: 'Cardiovascular • Conteúdos 2, 3 e 4',
         title: 'Estrutura do Coração e Circulação Sanguínea Completa',
         badgeColor: 'bg-rose-50 text-rose-800 border-rose-200',
-        summary: '4 câmaras cardíacas, valvas atrioventriculares e semilunares, pequena circulação (pulmonar) e grande circulação (sistêmica).',
+        summary: '4 câmaras, valvas cardíacas, pequena circulação (pulmonar) e grande circulação (sistêmica).',
         content: `
           <div class="space-y-3 text-sm text-slate-700 leading-relaxed">
             <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
-              <h4 class="font-bold text-slate-900 mb-1">1. Estrutura Completa do Coração</h4>
+              <h4 class="font-bold text-slate-900 mb-1">Estrutura do Coração</h4>
               <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm">
-                <li><strong>4 Câmaras:</strong> 2 Átrios superiores (recebem sangue) e 2 Ventrículos inferiores (bombeiam sangue). O lado direito conduz <em>sangue venoso</em> (rico em CO₂); o lado esquerdo conduz <em>sangue arterial</em> (rico em O₂), sem mistura entre eles.</li>
-                <li><strong>Valvas Cardíacas (impedem refluxo):</strong>
-                  <br>• <em>Valva Tricúspide:</em> entre Átrio Direito e Ventrículo Direito.
-                  <br>• <em>Valva Bicúspide (Mitral):</em> entre Átrio Esquerdo e Ventrículo Esquerdo.
-                  <br>• <em>Valvas Semilunares:</em> Valva Pulmonar (saída do VD) e Valva Aórtica (saída do VE).</li>
-                <li><strong>Camadas da parede:</strong> Endocárdio (interna), Miocárdio (músculo estriado cardíaco, mais espesso no VE) e Epicárdio/Pericárdio (externa).</li>
+                <li><strong>4 câmaras:</strong> Átrio Direito (AD), Ventrículo Direito (VD), Átrio Esquerdo (AE) e Ventrículo Esquerdo (VE).</li>
+                <li><strong>Separação funcional:</strong> Lado direito conduz sangue venoso; lado esquerdo conduz sangue arterial, sem mistura.</li>
+                <li><strong>Valvas:</strong> Tricúspide (entre AD e VD), Bicúspide/Mitral (entre AE e VE) e semilunares (pulmonar e aórtica).</li>
               </ul>
             </div>
             <div class="p-3 bg-rose-50/70 rounded-xl border border-rose-200">
-              <h4 class="font-bold text-rose-950 mb-1">2. Circulação Sanguínea Completa (Dupla e Fechada)</h4>
-              <ol class="list-decimal pl-5 space-y-1.5 text-xs sm:text-sm text-rose-950">
-                <li><strong>Pequena Circulação (Pulmonar):</strong> Ventrículo Direito → Artéria Pulmonar (sangue venoso) → Pulmões (hematose) → Veias Pulmonares (sangue arterial) → Átrio Esquerdo.</li>
-                <li><strong>Grande Circulação (Sistêmica):</strong> Ventrículo Esquerdo → Artéria Aorta (sangue arterial) → Tecidos do corpo (trocas metabólicas) → Veias Cavas Superior e Inferior (sangue venoso) → Átrio Direito.</li>
-              </ol>
+              <h4 class="font-bold text-rose-950 mb-1">Circulação Sanguínea Completa</h4>
+              <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-rose-950">
+                <li><strong>Pequena circulação (pulmonar):</strong> VD → Artéria pulmonar → Pulmões (hematose) → Veias pulmonares → AE.</li>
+                <li><strong>Grande circulação (sistêmica):</strong> VE → Artéria aorta → Tecidos do corpo → Veias cavas → AD.</li>
+              </ul>
             </div>
           </div>
         `
       },
       {
-        id: 'respiracao-hematose',
-        category: 'Fisiologia Respiratória • Conteúdos (5, 6 e 7)',
+        id: 'alveolo-hematose-mecanica',
+        diagramKey: 'respiracao',
+        category: 'Respiratório • Conteúdos 5, 6 e 7',
         title: 'Alvéolo Pulmonar, Hematose e Mecânica da Respiração',
         badgeColor: 'bg-emerald-50 text-emerald-800 border-emerald-200',
-        summary: 'Estrutura dos alvéolos, troca gasosa por difusão simples (hematose) e movimentos do diafragma e músculos intercostais.',
+        summary: 'Troca gasosa (hematose) nos alvéolos por difusão e movimentos respiratórios de inspiração e expiração.',
         content: `
           <div class="space-y-3 text-sm text-slate-700 leading-relaxed">
             <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
-              <h4 class="font-bold text-slate-900 mb-1">1. Alvéolo Pulmonar e Processo de Hematose</h4>
-              <p class="text-xs sm:text-sm">Os <strong>alvéolos pulmonares</strong> são pequenas bolsas de parede extremamente fina (epitélio simples pavimentoso: pneumócitos tipo I) envolvidas por uma densa rede de <strong>capilares sanguíneos</strong>. Pneumócitos tipo II produzem o <em>surfactante</em>, que evita o colabamento alveolar.</p>
-              <p class="text-xs sm:text-sm mt-1.5"><strong>Hematose:</strong> É a troca gasosa entre o ar alveolar e o sangue dos capilares, ocorrendo por <strong>difusão simples</strong> (a favor do gradiente de pressão parcial): o <strong>O₂</strong> passa do alvéolo para o sangue, e o <strong>CO₂</strong> passa do sangue para o alvéolo.</p>
+              <h4 class="font-bold text-slate-900 mb-1">Alvéolo Pulmonar e Hematose</h4>
+              <p class="text-xs sm:text-sm">Os <strong>alvéolos pulmonares</strong> possuem parede fina e vascularização capilar intensa. A <strong>hematose</strong> é a troca gasosa por <strong>difusão simples</strong>: o <strong>O₂</strong> passa do alvéolo para o sangue e o <strong>CO₂</strong> passa do sangue para o alvéolo.</p>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
               <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
-                <h5 class="font-bold text-emerald-950">Inspiração (Processo Ativo)</h5>
-                <ul class="list-disc pl-4 mt-1 space-y-1 text-emerald-900">
-                  <li><strong>Contração</strong> do diafragma (ele abaixa/achata) e dos músculos intercostais externos (elevam as costelas).</li>
-                  <li>Aumenta o volume da caixa torácica → <strong>diminui a pressão intrapulmonar</strong> (fica menor que a atmosférica) → o ar entra.</li>
-                </ul>
+                <h5 class="font-bold text-emerald-950">Inspiração (Entrada de Ar)</h5>
+                <p class="mt-1 text-emerald-900">Contração do diafragma (abaixa) e intercostais → aumenta o volume torácico → diminui a pressão interna → o ar entra.</p>
               </div>
               <div class="p-3 rounded-xl bg-slate-100 border border-slate-200">
-                <h5 class="font-bold text-slate-900">Expiração (Passiva no Repouso)</h5>
-                <ul class="list-disc pl-4 mt-1 space-y-1 text-slate-700">
-                  <li><strong>Relaxamento</strong> do diafragma (ele sobe em cúpula) e dos intercostais externos.</li>
-                  <li>Diminui o volume da caixa torácica → <strong>aumenta a pressão intrapulmonar</strong> (maior que a atmosférica) → o ar sai.</li>
-                </ul>
+                <h5 class="font-bold text-slate-900">Expiração (Saída de Ar)</h5>
+                <p class="mt-1 text-slate-700">Relaxamento do diafragma (sobe) e intercostais → diminui o volume torácico → aumenta a pressão interna → o ar sai.</p>
               </div>
             </div>
           </div>
@@ -538,63 +1321,65 @@
     ];
 
     // =========================================================================
-    // 2. BANCO DE QUESTÕES DO QUIZ (20 QUESTÕES COMPLETAS BASEADAS NAS ANOTAÇÕES)
+    // 3. BANCO DE 20 QUESTÕES DO QUIZ INTERATIVO
     // =========================================================================
     const questionBank = [
-      // --- Membrana e Bomba Na+/K+ ---
       {
         topic: 'Membrana e Transporte',
-        question: 'Qual é o papel principal do colesterol inserido na bicamada lipídica da membrana plasmática das células animais?',
+        diagramKey: 'membrana',
+        question: 'Na bicamada lipídica da membrana plasmática, qual é o papel do colesterol em relação à fluidez e à estabilidade?',
         options: [
-          'Regular a fluidez e a estabilidade mecânica da membrana frente às variações de temperatura.',
-          'Realizar o transporte ativo de íons sódio e potássio contra o gradiente.',
-          'Atuar como receptor específico para a liberação de histamina durante alergias.',
-          'Promover a expulsão do núcleo durante a maturação das hemácias.'
+          'Regula a fluidez e a estabilidade da membrana conforme a temperatura.',
+          'Realiza o bombeamento ativo de 3 íons de potássio para fora da célula.',
+          'Atua como enzima digestiva no interior dos lisossomos.',
+          'Promove a fagocitose de bactérias no meio extracelular.'
         ],
         answer: 0,
-        explanation: 'O colesterol funciona como um modulador (tampão) de fluidez: em altas temperaturas reduz a movimentação excessiva dos fosfolipídios e, em baixas temperaturas, impede que a membrana se solidifique.'
+        explanation: 'O colesterol regula a fluidez da bicamada lipídica: estabiliza em altas temperaturas e evita a rigidez excessiva em baixas temperaturas.'
       },
       {
         topic: 'Membrana e Transporte',
-        question: 'Sobre o funcionamento da Bomba de Sódio e Potássio (Na⁺/K⁺ ATPase), assinale a alternativa correta:',
+        diagramKey: 'membrana',
+        question: 'Como se caracteriza a estrutura básica da membrana plasmática representada no esquema?',
         options: [
-          'Bombeia 3 íons de sódio (Na⁺) para fora da célula e 2 íons de potássio (K⁺) para dentro, com hidrólise de ATP.',
-          'Bombeia 2 íons de sódio (Na⁺) para fora e 3 íons de potássio (K⁺) para dentro, sem gasto de energia.',
-          'Transporta 3 íons Na⁺ para dentro e 2 íons K⁺ para fora por difusão facilitada.',
-          'Iguala as concentrações de Na⁺ e K⁺ entre os meios intracelular e extracelular por osmose.'
+          'Bicamada fosfolipídica com proteínas associadas e moléculas reguladoras como o colesterol.',
+          'Camada única de celulose sem lipídios ou proteínas.',
+          'Rede rígida de fibras colágenas sem capacidade de troca.',
+          'Dupla camada exclusivamente de glicogênio.'
         ],
         answer: 0,
-        explanation: 'A bomba de Na⁺/K⁺ realiza transporte ativo primário (hidrolisando ATP) para manter o gradiente eletroquímico: expulsa 3 Na⁺ e internaliza 2 K⁺ a cada ciclo.'
+        explanation: 'A membrana plasmática é constituída por uma bicamada fosfolipídica associada a proteínas e colesterol, seguindo o modelo do mosaico fluido.'
       },
       {
         topic: 'Membrana e Transporte',
-        question: 'Como é denominado o modelo estrutural atualmente aceito para a membrana plasmática, caracterizado por uma bicamada lipídica dinâmica com proteínas inseridas?',
+        diagramKey: 'bombaNaK',
+        question: 'Para manter as diferenças de concentração de sódio e potássio com hidrólise de ATP, a bomba de Na⁺/K⁺ transporta:',
         options: [
-          'Modelo do Mosaico Fluido.',
-          'Modelo de Parede Celulósica Rígida.',
-          'Modelo da Camada Única Proteica.',
-          'Modelo de Cristalização Lipídica.'
+          '3 íons de sódio (Na⁺) para fora e 2 íons de potássio (K⁺) para dentro.',
+          '2 íons de sódio (Na⁺) para fora e 3 íons de potássio (K⁺) para dentro.',
+          '3 íons de sódio (Na⁺) para dentro e 2 íons de potássio (K⁺) para fora.',
+          '1 íon de sódio para fora e 1 íon de potássio para dentro, sem ATP.'
         ],
         answer: 0,
-        explanation: 'Proposto por Singer e Nicolson, o Modelo do Mosaico Fluido descreve a membrana como uma bicamada fluida de fosfolipídios onde proteínas e colesterol se movimentam lateralmente.'
+        explanation: 'A bomba de sódio e potássio realiza transporte ativo primário (gastando ATP), enviando 3 Na⁺ para fora e 2 K⁺ para dentro da célula.'
       },
       {
         topic: 'Membrana e Transporte',
-        question: 'Qual mecanismo de transporte permite a passagem direta de gases respiratórios (O₂ e CO₂) através da bicamada lipídica sem gasto de ATP?',
+        diagramKey: 'bombaNaK',
+        question: 'Qual tipo de transporte celular ocorre na bomba de sódio e potássio ao mover íons contra o gradiente de concentração?',
         options: [
-          'Difusão simples (transporte passivo).',
-          'Transporte ativo primário via ATPase.',
-          'Fagocitose mediada por receptores.',
-          'Exocitose vesicular.'
+          'Transporte ativo com gasto de ATP.',
+          'Difusão simples sem gasto de energia.',
+          'Osmose de solvente a favor do gradiente.',
+          'Difusão facilitada passiva por canal aberto.'
         ],
         answer: 0,
-        explanation: 'Moléculas pequenas e apolares como O₂ e CO₂ atravessam a bicamada lipídica diretamente a favor de seu gradiente de concentração por difusão simples, sem gasto de energia.'
+        explanation: 'Mover íons contra o gradiente de concentração exige energia metabólica na forma de ATP, caracterizando transporte ativo.'
       },
-
-      // --- Sangue, Imunidade, Alergia e Hemácias ---
       {
         topic: 'Sangue e Imunidade',
-        question: 'Qual leucócito atua como primeira linha de defesa rápida contra infecções bacterianas, realizando intensa fagocitose?',
+        diagramKey: 'leucocitos',
+        question: 'Qual célula de defesa atua principalmente contra infecções bacterianas por meio da fagocitose?',
         options: [
           'Neutrófilo.',
           'Basófilo.',
@@ -602,562 +1387,824 @@
           'Oligodendrócito.'
         ],
         answer: 0,
-        explanation: 'Os neutrófilos são os leucócitos granulócitos mais abundantes e os primeiros a migrar para o foco de infecção bacteriana para fagocitar os microrganismos.'
+        explanation: 'Os neutrófilos são leucócitos granulócitos essenciais na defesa rápida contra bactérias invasoras por fagocitose.'
       },
       {
         topic: 'Sangue e Imunidade',
-        question: 'Durante uma reação alérgica, ocorre a liberação de mediadores inflamatórios, incluindo a histamina. Qual célula sanguínea é diretamente responsável por essa resposta?',
+        diagramKey: 'leucocitos',
+        question: 'Durante uma reação alérgica, ocorre liberação de mediadores inflamatórios, incluindo a histamina. Qual célula está diretamente associada a essa função?',
         options: [
           'Basófilo.',
           'Neutrófilo.',
-          'Eritrócito.',
-          'Micróglia.'
+          'Hemácia madura.',
+          'Célula de Schwann.'
         ],
         answer: 0,
-        explanation: 'Os basófilos (no sangue) contêm grânulos ricos em histamina e heparina, liberando-os durante reações de hipersensibilidade/alergia.'
+        explanation: 'Os basófilos contêm grânulos citoplasmáticos ricos em histamina e participam de reações alérgicas e inflamatórias.'
       },
       {
         topic: 'Sangue e Imunidade',
-        question: 'Na classificação histológica dos leucócitos, quais células pertencem ao grupo dos AGRANULÓCITOS e dos GRANULÓCITOS, respectivamente?',
+        diagramKey: 'leucocitos',
+        question: 'Esclarecendo as siglas das anotações, qual classificação reúne corretamente os GRANULÓCITOS (BEN) e os AGRANULÓCITOS (LM)?',
         options: [
-          'Agranulócitos: Linfócitos e Monócitos | Granulócitos: Basófilos, Eosinófilos e Neutrófilos.',
-          'Agranulócitos: Neutrófilos e Basófilos | Granulócitos: Linfócitos e Monócitos.',
-          'Agranulócitos: Hemácias e Plaquetas | Granulócitos: Micróglia e Astrócitos.',
-          'Agranulócitos: Eosinófilos e Monócitos | Granulócitos: Linfócitos e Basófilos.'
+          'Granulócitos: Basófilo, Eosinófilo e Neutrófilo | Agranulócitos: Linfócito e Monócito.',
+          'Granulócitos: Linfócito e Monócito | Agranulócitos: Basófilo, Eosinófilo e Neutrófilo.',
+          'Granulócitos: Hemácia e Neutrófilo | Agranulócitos: Micróglia e Basófilo.',
+          'Granulócitos: Monócito e Eosinófilo | Agranulócitos: Neutrófilo e Linfócito.'
         ],
         answer: 0,
-        explanation: 'Para lembrar facilmente: Granulócitos = BEN (Basófilos, Eosinófilos, Neutrófilos); Agranulócitos = LM (Linfócitos e Monócitos).'
+        explanation: 'Granulócitos = BEN (Basófilo, Eosinófilo, Neutrófilo); Agranulócitos = LM (Linfócito, Monócito).'
       },
       {
         topic: 'Sangue e Imunidade',
-        question: 'Qual é o processo fisiológico que ocorre na medula óssea vermelha e transforma células-tronco precursoras em hemácias maduras?',
+        diagramKey: 'hemacias',
+        question: 'Qual evento transforma células precursoras na medula óssea em hemácias?',
         options: [
-          'Hematopoiese (especificamente a eritropoiese).',
-          'Hematose alveolar.',
-          'Mielinização sináptica.',
-          'Hidrólise de ATP.'
+          'Hematopoiese.',
+          'Hematose.',
+          'Sinapse química.',
+          'Inspiração pulmonar.'
         ],
         answer: 0,
-        explanation: 'A hematopoiese é o processo contínuo de formação, desenvolvimento e maturação dos elementos figurados do sangue (incluindo as hemácias) na medula óssea vermelha.'
+        explanation: 'A hematopoiese é o processo de formação e maturação das células sanguíneas, incluindo a formação das hemácias.'
       },
       {
         topic: 'Sangue e Imunidade',
-        question: 'Sobre as modificações morfológicas sofridas pela hemácia humana durante sua maturação, é correto afirmar que ela:',
+        diagramKey: 'hemacias',
+        question: 'Sobre a morfologia da hemácia madura durante a formação na medula óssea, assinale a afirmação correta:',
         options: [
-          'Elimina seu núcleo e perde suas organelas, tornando-se uma célula anucleada e bicôncava.',
-          'Multiplica suas mitocôndrias e aumenta o volume do núcleo para armazenar mais oxigênio.',
-          'Desenvolve grânulos de histamina e emite pseudópodes para fagocitar bactérias.',
-          'Adquire bainha de mielina para acelerar o transporte de gases no plasma.'
+          'Não possui núcleo, pois o elimina durante a maturação, e perde organelas.',
+          'Mantém núcleo grande e várias mitocôndrias ativas no citoplasma.',
+          'Possui grânulos de histamina e núcleo multilobulado.',
+          'É uma célula da glia que forma bainha de mielina.'
         ],
         answer: 0,
-        explanation: 'Durante a maturação, o eritroblasto expulsa o núcleo e degrada suas organelas, abrindo espaço interno máximo para a hemoglobina transportar O₂ com alta eficiência.'
+        explanation: 'A hemácia madura nos mamíferos não tem núcleo (elimina durante a maturação) e perde organelas, assumindo formato bicôncavo.'
       },
-
-      // --- Tecido Nervoso, Glia e SNA ---
       {
         topic: 'Tecido Nervoso',
-        question: 'Após uma lesão no tecido nervoso central (SNC), ocorre ativação de células responsáveis pela vigilância imunológica e remoção de resíduos celulares por fagocitose. Qual tipo celular desempenha essa função?',
+        diagramKey: 'glia',
+        question: 'Após uma lesão no tecido nervoso central, qual célula da glia é ativada para vigilância imunológica e remoção de resíduos por fagocitose?',
         options: [
           'Micróglia.',
-          'Oligodendrócito.',
-          'Célula de Schwann.',
-          'Basófilo.'
+          'Basófilo.',
+          'Neutrófilo.',
+          'Hemácia.'
         ],
         answer: 0,
-        explanation: 'A micróglia representa o sistema fagocitário mononuclear residente no SNC, atuando na defesa imunológica e limpeza de restos celulares após lesões.'
+        explanation: 'A micróglia atua na vigilância imunológica do SNC e fagocita restos celulares após lesões.'
       },
       {
         topic: 'Tecido Nervoso',
-        question: 'Qual é a diferença fundamental entre os oligodendrócitos e as células de Schwann?',
+        diagramKey: 'glia',
+        question: 'Quais células da glia estão relacionadas à bainha de mielina no Sistema Nervoso Central (SNC) e no Sistema Nervoso Periférico (SNP), respectivamente?',
         options: [
-          'Oligodendrócitos formam a bainha de mielina no SNC; células de Schwann formam a bainha de mielina no SNP.',
-          'Oligodendrócitos fazem fagocitose no SNP; células de Schwann produzem líquor no SNC.',
-          'Oligodendrócitos atuam apenas no coração; células de Schwann atuam apenas nos alvéolos.',
-          'Ambos são leucócitos agranulócitos que atuam na coagulação sanguínea.'
+          'Oligodendrócitos (SNC) e células de Schwann (SNP).',
+          'Células de Schwann (SNC) e oligodendrócitos (SNP).',
+          'Basófilos (SNC) e neutrófilos (SNP).',
+          'Hemácias (SNC) e monócitos (SNP).'
         ],
         answer: 0,
-        explanation: 'Ambas as células produzem a bainha de mielina isolante que acelera o impulso nervoso (condução saltatória), mas os oligodendrócitos atuam no SNC e as células de Schwann no SNP.'
+        explanation: 'Os oligodendrócitos mielinizam axônios no SNC, enquanto as células de Schwann formam a bainha de mielina no SNP.'
       },
       {
         topic: 'Tecido Nervoso',
-        question: 'Em uma situação de estresse agudo ("luta ou fuga"), qual divisão do Sistema Nervoso Autônomo é ativada e quais efeitos ela promove?',
+        diagramKey: 'sna',
+        question: 'Em uma resposta de "luta ou fuga", qual divisão do sistema nervoso autônomo predomina e o que ocorre no coração?',
         options: [
-          'Sistema Nervoso Simpático: aumenta a frequência cardíaca, promove broncodilatação e dilata as pupilas.',
-          'Sistema Nervoso Parassimpático: reduz os batimentos cardíacos e estimula intensamente a digestão.',
-          'Sistema Nervoso Simpático: causa bradicardia e constrição dos brônquios via acetilcolina.',
-          'Sistema Nervoso Parassimpático: libera noradrenalina para paralisar o peristaltismo intestinal.'
+          'Sistema nervoso simpático, aumentando a frequência cardíaca.',
+          'Sistema nervoso parassimpático, reduzindo a frequência cardíaca.',
+          'Sistema nervoso parassimpático, bloqueando a respiração.',
+          'Sistema nervoso simpático, estimulando apenas a digestão.'
         ],
         answer: 0,
-        explanation: 'O Sistema Nervoso Simpático prepara o organismo para ação ("luta ou fuga"), liberando noradrenalina para elevar os batimentos cardíacos, dilatar brônquios e pupilas.'
+        explanation: 'O sistema nervoso simpático atua em situações de alerta ("luta ou fuga"), elevando os batimentos cardíacos e dilatando brônquios e pupilas.'
       },
       {
         topic: 'Tecido Nervoso',
-        question: 'Qual é o principal neurotransmissor liberado pelas fibras pós-ganglionares do Sistema Nervoso Parassimpático ("repouso e digestão")?',
+        diagramKey: 'sna',
+        question: 'Qual é o papel geral do sistema nervoso parassimpático em condições de repouso?',
         options: [
-          'Acetilcolina.',
-          'Histamina.',
-          'Eritropoietina.',
-          'Hemoglobina.'
+          'Promover repouso e digestão, reduzindo a frequência cardíaca e estimulando atividades digestivas.',
+          'Aumentar bruscamente a frequência cardíaca e dilatar as pupilas para fuga.',
+          'Produzir hemácias na medula óssea.',
+          'Promover a difusão de oxigênio no alvéolo.'
         ],
         answer: 0,
-        explanation: 'O sistema parassimpático é colinérgico: libera acetilcolina para desacelerar o coração (bradicardia) e estimular as atividades digestivas.'
-      },
-
-      // --- Cardiovascular e Respiratório ---
-      {
-        topic: 'Cardiovascular e Respiratório',
-        question: 'Qual valva cardíaca impede o refluxo de sangue do ventrículo esquerdo para o átrio esquerdo durante a sístole ventricular?',
-        options: [
-          'Valva Bicúspide (ou Mitral).',
-          'Valva Tricúspide.',
-          'Valva Pulmonar.',
-          'Valva da Veia Cava.'
-        ],
-        answer: 0,
-        explanation: 'A valva mitral (bicúspide) separa o átrio esquerdo do ventrículo esquerdo. Já a valva tricúspide separa o átrio direito do ventrículo direito.'
+        explanation: 'O sistema nervoso parassimpático predomina em repouso e digestão, diminuindo o ritmo cardíaco e favorecendo processos digestivos.'
       },
       {
         topic: 'Cardiovascular e Respiratório',
-        question: 'Qual é o trajeto correto da Pequena Circulação (circulação pulmonar)?',
+        diagramKey: 'coracao',
+        question: 'Qual é a organização básica das câmaras do coração humano?',
         options: [
-          'Ventrículo Direito → Artéria Pulmonar → Pulmões (hematose) → Veias Pulmonares → Átrio Esquerdo.',
-          'Ventrículo Esquerdo → Artéria Aorta → Corpo → Veias Cavas → Átrio Direito.',
-          'Átrio Direito → Artéria Aorta → Pulmões → Veias Cavas → Ventrículo Esquerdo.',
-          'Ventrículo Direito → Veias Pulmonares → Pulmões → Artéria Pulmonar → Átrio Direito.'
+          'Quatro câmaras: dois átrios (direito e esquerdo) e dois ventrículos (direito e esquerdo).',
+          'Duas câmaras: um átrio e um ventrículo sem septo.',
+          'Três câmaras: dois átrios e um único ventrículo.',
+          'Cinco câmaras conectadas diretamente aos alvéolos.'
         ],
         answer: 0,
-        explanation: 'Na pequena circulação, o sangue venoso sai do ventrículo direito pela artéria pulmonar até os pulmões, onde é oxigenado, retornando como sangue arterial pelas veias pulmonares ao átrio esquerdo.'
+        explanation: 'O coração humano possui 4 câmaras (átrio direito, ventrículo direito, átrio esquerdo e ventrículo esquerdo), com separação entre sangue venoso e arterial.'
       },
       {
         topic: 'Cardiovascular e Respiratório',
-        question: 'Na Grande Circulação (sistêmica), o sangue arterial rico em oxigênio é bombeado a partir de qual câmara cardíaca e através de qual vaso principal?',
+        diagramKey: 'coracao',
+        question: 'Na circulação sanguínea completa, qual é o trajeto da pequena circulação (circulação pulmonar)?',
         options: [
-          'Ventrículo Esquerdo, através da Artéria Aorta.',
-          'Ventrículo Direito, através da Artéria Pulmonar.',
-          'Átrio Esquerdo, através das Veias Pulmonares.',
-          'Átrio Direito, através das Veias Cavas.'
+          'Ventrículo direito → artéria pulmonar → pulmões → veias pulmonares → átrio esquerdo.',
+          'Ventrículo esquerdo → artéria aorta → corpo → veias cavas → átrio direito.',
+          'Átrio direito → artéria aorta → pulmões → ventrículo esquerdo.',
+          'Ventrículo esquerdo → veias pulmonares → pulmões → átrio direito.'
         ],
         answer: 0,
-        explanation: 'O ventrículo esquerdo possui a parede muscular (miocárdio) mais espessa para impulsionar o sangue arterial pela artéria aorta para todos os tecidos do corpo.'
+        explanation: 'A pequena circulação leva o sangue venoso do ventrículo direito aos pulmões pela artéria pulmonar e retorna o sangue oxigenado ao átrio esquerdo pelas veias pulmonares.'
       },
       {
         topic: 'Cardiovascular e Respiratório',
-        question: 'O que é o processo de hematose e onde ele ocorre no sistema respiratório humano?',
+        diagramKey: 'coracao',
+        question: 'Na grande circulação (circulação sistêmica), de onde parte o sangue arterial rico em oxigênio para irrigar o corpo?',
         options: [
-          'É a troca gasosa entre O₂ e CO₂ por difusão simples, ocorrendo nos alvéolos pulmonares.',
-          'É a produção de glóbulos brancos e vermelhos, ocorrendo na traqueia e nos brônquios.',
-          'É o bombeamento ativo de oxigênio com gasto de ATP, ocorrendo no diafragma.',
-          'É a contração do miocárdio para enviar sangue venoso à artéria aorta.'
+          'Do ventrículo esquerdo, pela artéria aorta.',
+          'Do átrio direito, pela artéria pulmonar.',
+          'Do ventrículo direito, pelas veias cavas.',
+          'Do átrio esquerdo, pela veia cava superior.'
         ],
         answer: 0,
-        explanation: 'A hematose ocorre nos alvéolos pulmonares (entre o ar alveolar e os capilares sanguíneos) por difusão simples: o O₂ entra no sangue e o CO₂ sai para ser expirado.'
+        explanation: 'O ventrículo esquerdo bombeia o sangue arterial para a artéria aorta, distribuindo oxigênio e nutrientes aos tecidos do corpo.'
       },
       {
         topic: 'Cardiovascular e Respiratório',
-        question: 'Sobre a mecânica da respiração durante uma inspiração normal, o que acontece com o diafragma e com a pressão intrapulmonar?',
+        diagramKey: 'respiracao',
+        question: 'O que é o processo de hematose e onde ele ocorre?',
         options: [
-          'O diafragma se contrai e abaixa, aumentando o volume torácico e diminuindo a pressão intrapulmonar.',
-          'O diafragma relaxa e sobe, diminuindo o volume torácico e aumentando a pressão intrapulmonar.',
-          'O diafragma permanece imóvel e o ar entra exclusivamente por transporte ativo alveolar.',
-          'Os músculos intercostais relaxam, comprimindo os pulmões para sugar o ar atmosférico.'
+          'É a troca gasosa (O₂ e CO₂) entre o ar e o sangue, ocorrendo nos alvéolos pulmonares.',
+          'É a formação das hemácias na medula óssea.',
+          'É a contração do músculo cardíaco para bombear sangue.',
+          'É a liberação de histamina por basófilos.'
         ],
         answer: 0,
-        explanation: 'A inspiração é um processo ativo: a contração do diafragma (que desce) e dos intercostais externos expande a caixa torácica, reduzindo a pressão interna em relação à atmosfera e permitindo a entrada de ar.'
+        explanation: 'A hematose é a troca gasosa por difusão entre o ar contido nos alvéolos pulmonares e o sangue dos capilares.'
       },
       {
         topic: 'Cardiovascular e Respiratório',
-        question: 'Por que os alvéolos pulmonares são altamente eficientes para a realização da hematose?',
+        diagramKey: 'respiracao',
+        question: 'Qual é a função principal do alvéolo pulmonar no sistema respiratório?',
         options: [
-          'Possuem parede epitelial muito delgada, grande área de superfície total e íntimo contato com capilares sanguíneos.',
-          'Possuem várias camadas de cartilagem rígida e espessa camada de queratina.',
-          'Contêm numerosas bombas de sódio e potássio que transportam oxigênio ativamente.',
-          'São revestidos por bainha de mielina produzida por células de Schwann.'
+          'Permitir a troca gasosa eficiente entre o ar inspirado e os capilares sanguíneos.',
+          'Produzir neurotransmissores para o sistema nervoso simpático.',
+          'Armazenar reserva de íons sódio e potássio.',
+          'Bombear sangue arterial para a artéria aorta.'
         ],
         answer: 0,
-        explanation: 'A extrema finura da membrana respiratória (pneumócitos tipo I + endotélio capilar) aliada à enorme superfície alveolar otimiza a difusão rápida de O₂ e CO₂.'
+        explanation: 'Os alvéolos pulmonares apresentam parede fina e contato íntimo com capilares, favorecendo a difusão de O₂ e CO₂.'
       },
       {
         topic: 'Cardiovascular e Respiratório',
-        question: 'Durante a expiração tranquila (em repouso), como se comportam os músculos respiratórios?',
+        diagramKey: 'respiracao',
+        question: 'Na mecânica da respiração, o que ocorre durante a INSPIRAÇÃO?',
         options: [
-          'O diafragma e os intercostais externos relaxam, reduzindo o volume da caixa torácica e expulsando o ar passivamente.',
-          'O diafragma se contrai vigorosamente para baixo, empurrando o ar para fora dos alvéolos.',
-          'Ocorre contração simultânea das valvas cardíacas para comprimir a traqueia.',
-          'O sistema nervoso simpático bloqueia a difusão de CO₂ nos capilares alveolares.'
+          'O diafragma se contrai e abaixa, aumentando o volume torácico e permitindo a entrada de ar.',
+          'O diafragma relaxa e sobe, reduzindo o volume torácico e expulsando o ar.',
+          'O ar entra sem qualquer alteração de volume ou pressão.',
+          'A hematose é interrompida por fechamento das valvas cardíacas.'
         ],
         answer: 0,
-        explanation: 'Em repouso, a expiração é passiva: o relaxamento do diafragma (que retorna ao formato de cúpula) e a retração elástica dos pulmões elevam a pressão interna, fazendo o ar sair.'
+        explanation: 'Na inspiração, a contração do diafragma (e músculos intercostais) amplia o volume da caixa torácica, reduz a pressão interna e faz o ar entrar.'
+      },
+      {
+        topic: 'Cardiovascular e Respiratório',
+        diagramKey: 'respiracao',
+        question: 'Na mecânica da respiração, o que caracteriza a EXPIRAÇÃO tranquila?',
+        options: [
+          'O relaxamento do diafragma e dos músculos intercostais, reduzindo o volume torácico e fazendo o ar sair.',
+          'A contração do diafragma para baixo, aumentando o volume pulmonar para expelir o ar.',
+          'A passagem de sódio para dentro dos alvéolos.',
+          'A transformação de monócitos em macrófagos alveolares.'
+        ],
+        answer: 0,
+        explanation: 'Durante a expiração, o relaxamento do diafragma e a retração elástica diminuem o volume torácico, elevam a pressão interna e expelem o ar.'
       }
     ];
 
     // =========================================================================
-    // 3. RENDERIZAÇÃO E INTERATIVIDADE DO GUIA DE ESTUDO
+    // 4. ESTADO DA APLICAÇÃO
     // =========================================================================
-    function renderGuide(items = studyModules) {
+    const state = {
+      activeTab: 'guide',
+      searchQuery: '',
+      categoryFilter: 'ALL',
+      expandedIds: new Set(['membrana-colesterol']),
+      selectedTopic: 'ALL',
+      quizQuestions: [],
+      currentIndex: 0,
+      scoreCorrect: 0,
+      scoreWrong: 0,
+      isQuestionLocked: false,
+      ttsEnabled: false,
+      reviewRecords: []
+    };
+
+    // =========================================================================
+    // 5. UTILITÁRIOS E LEITURA DE VOZ SEGURA (SEM EFEITOS SONOROS)
+    // =========================================================================
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const temp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = temp;
+      }
+      return copy;
+    }
+
+    function stopSpeech() {
+      try {
+        if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+      } catch (err) {
+        // Falha silenciosa caso speechSynthesis seja restrito
+      }
+    }
+
+    function speakText(text) {
+      if (!text) return;
+      try {
+        if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'pt-BR';
+        utterance.rate = 1.0;
+        window.speechSynthesis.speak(utterance);
+      } catch (err) {
+        // Falha silenciosa em navegadores sem suporte
+      }
+    }
+
+    // =========================================================================
+    // 6. NAVEGAÇÃO ENTRE ABAS E MODAL DE ZOOM
+    // =========================================================================
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      stopSpeech();
+
+      const tabGuide = document.getElementById('tab-guide');
+      const tabQuiz = document.getElementById('tab-quiz');
+      const sectionGuide = document.getElementById('section-guide');
+      const sectionQuiz = document.getElementById('section-quiz');
+
+      if (!tabGuide || !tabQuiz || !sectionGuide || !sectionQuiz) return;
+
+      if (tabName === 'guide') {
+        tabGuide.className = 'px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition bg-white text-teal-700 shadow-sm';
+        tabQuiz.className = 'px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition text-slate-600 hover:text-slate-900';
+        sectionGuide.classList.remove('hidden');
+        sectionQuiz.classList.add('hidden');
+      } else {
+        tabQuiz.className = 'px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition bg-white text-teal-700 shadow-sm';
+        tabGuide.className = 'px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition text-slate-600 hover:text-slate-900';
+        sectionQuiz.classList.remove('hidden');
+        sectionGuide.classList.add('hidden');
+        if (state.quizQuestions.length === 0) {
+          startNewQuizRound();
+        }
+      }
+    }
+
+    function openZoomModal(diagramKey) {
+      const diagram = svgIllustrations[diagramKey];
+      const modal = document.getElementById('zoom-modal');
+      const titleEl = document.getElementById('zoom-modal-title');
+      const bodyEl = document.getElementById('zoom-modal-body');
+      const captionEl = document.getElementById('zoom-modal-caption');
+
+      if (!diagram || !modal || !titleEl || !bodyEl || !captionEl) return;
+
+      titleEl.textContent = diagram.title;
+      bodyEl.innerHTML = diagram.svg;
+      captionEl.textContent = diagram.caption;
+      modal.classList.remove('hidden');
+    }
+
+    function closeZoomModal() {
+      const modal = document.getElementById('zoom-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+      }
+    }
+
+    // =========================================================================
+    // 7. RENDERIZAÇÃO DO GUIA DE ESTUDO
+    // =========================================================================
+    function matchesCategory(mod, cat) {
+      if (!cat || cat === 'ALL') return true;
+      if (cat === 'Citologia') return mod.id === 'membrana-colesterol' || mod.id === 'bomba-sodio-potassio';
+      if (cat === 'Sangue') return mod.id === 'celulas-defesa-alergia' || mod.id === 'hematopoiese-hemacias';
+      if (cat === 'Neuro') return mod.id === 'microglia-celulas-glia' || mod.id === 'sistema-nervoso-autonomo';
+      if (cat === 'CardioResp') return mod.id === 'coracao-e-circulacao' || mod.id === 'alveolo-hematose-mecanica';
+      return true;
+    }
+
+    function getFilteredModules() {
+      const q = state.searchQuery.trim().toLowerCase();
+      return studyModules.filter(mod => {
+        if (!matchesCategory(mod, state.categoryFilter)) return false;
+        if (!q) return true;
+        const haystack = `${mod.title} ${mod.category} ${mod.summary} ${mod.content}`.toLowerCase();
+        return haystack.includes(q);
+      });
+    }
+
+    function toggleModuleCard(id) {
+      if (state.expandedIds.has(id)) {
+        state.expandedIds.delete(id);
+      } else {
+        state.expandedIds.add(id);
+      }
+      renderGuide();
+    }
+
+    function expandAllModules() {
+      const filtered = getFilteredModules();
+      filtered.forEach(m => state.expandedIds.add(m.id));
+      renderGuide();
+    }
+
+    function collapseAllModules() {
+      const filtered = getFilteredModules();
+      filtered.forEach(m => state.expandedIds.delete(m.id));
+      renderGuide();
+    }
+
+    function renderGuide() {
       const container = document.getElementById('guide-container');
-      if (!items.length) {
+      const countLabel = document.getElementById('guide-count-label');
+      const clearBtn = document.getElementById('clear-search-btn');
+
+      if (!container) return;
+
+      const filtered = getFilteredModules();
+
+      if (clearBtn) {
+        clearBtn.classList.toggle('hidden', state.searchQuery.trim().length === 0);
+      }
+
+      if (countLabel) {
+        countLabel.textContent = `Exibindo ${filtered.length} de ${studyModules.length} tópicos`;
+      }
+
+      if (filtered.length === 0) {
         container.innerHTML = `
-          <div class="bg-white border border-slate-200 rounded-2xl p-6 text-center text-sm text-slate-500">
-            Nenhum tópico encontrado para a busca informada.
+          <div class="bg-white border border-slate-200 rounded-2xl p-6 text-center space-y-2">
+            <p class="text-sm font-bold text-slate-800">Nenhum tópico encontrado para "${state.searchQuery}"</p>
+            <p class="text-xs text-slate-500">Tente palavras como: colesterol, sódio, neutrófilo, basófilo, hematopoiese, micróglia, coração ou hematose.</p>
           </div>
         `;
         return;
       }
 
-      container.innerHTML = items.map((mod, idx) => `
-        <article class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden transition hover:border-teal-300">
-          <button type="button" onclick="toggleCard('${mod.id}')"
-            class="w-full text-left p-4 sm:p-5 flex items-start justify-between gap-3 focus:outline-none">
-            <div class="space-y-1.5">
-              <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-md border ${mod.badgeColor}">
-                ${mod.category}
-              </span>
-              <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">${mod.title}</h3>
-              <p class="text-xs sm:text-sm text-slate-500">${mod.summary}</p>
-            </div>
-            <div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center shrink-0 mt-1">
-              <svg id="icon-${mod.id}" class="w-4 h-4 text-slate-600 rotate-icon ${idx === 0 ? 'open' : ''}" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-              </svg>
-            </div>
-          </button>
-          <div id="content-${mod.id}" class="accordion-content ${idx === 0 ? 'open' : ''}">
-            <div class="accordion-inner">
-              <div class="px-4 sm:px-5 pb-5 pt-1 border-t border-slate-100">
-                ${mod.content}
-              </div>
+      container.innerHTML = filtered.map(mod => {
+        const isOpen = state.expandedIds.has(mod.id);
+        const diagram = svgIllustrations[mod.diagramKey];
+
+        const diagramHtml = diagram ? `
+          <div class="mb-4 bg-slate-50 border border-slate-200/90 rounded-xl p-3">
+            <div class="svg-diagram diagram-shadow">${diagram.svg}</div>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mt-2 pt-2 border-t border-slate-200/80">
+              <span class="text-[11px] text-slate-500 font-medium leading-snug">${diagram.caption}</span>
+              <button type="button" data-zoom-key="${mod.diagramKey}"
+                class="zoom-trigger self-start sm:self-auto shrink-0 text-[11px] font-bold text-teal-700 bg-teal-50 hover:bg-teal-100 px-2.5 py-1 rounded-lg transition">
+                Ampliar imagem
+              </button>
             </div>
           </div>
-        </article>
-      `).join('');
-    }
+        ` : '';
 
-    function toggleCard(id) {
-      const content = document.getElementById(`content-${id}`);
-      const icon = document.getElementById(`icon-${id}`);
-      if (!content || !icon) return;
-      content.classList.toggle('open');
-      icon.classList.toggle('open');
-    }
+        return `
+          <article class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden transition hover:border-teal-300">
+            <button type="button" data-toggle-id="${mod.id}"
+              class="card-toggle-btn w-full text-left p-4 sm:p-5 flex items-start justify-between gap-3 focus:outline-none">
+              <div class="space-y-1.5 min-w-0">
+                <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-md border ${mod.badgeColor}">
+                  ${mod.category}
+                </span>
+                <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">${mod.title}</h3>
+                <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">${mod.summary}</p>
+              </div>
+              <div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center shrink-0 mt-1">
+                <svg class="w-4 h-4 text-slate-600 rotate-icon ${isOpen ? 'open' : ''}" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </div>
+            </button>
+            <div class="accordion-content ${isOpen ? 'open' : ''}">
+              <div class="accordion-inner">
+                <div class="px-4 sm:px-5 pb-5 pt-2 border-t border-slate-100">
+                  ${diagramHtml}
+                  ${mod.content}
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
 
-    function toggleAllCards(expand) {
-      studyModules.forEach(mod => {
-        const content = document.getElementById(`content-${mod.id}`);
-        const icon = document.getElementById(`icon-${mod.id}`);
-        if (content && icon) {
-          if (expand) {
-            content.classList.add('open');
-            icon.classList.add('open');
-          } else {
-            content.classList.remove('open');
-            icon.classList.remove('open');
-          }
-        }
+      // Liga eventos de expandir/recolher
+      container.querySelectorAll('.card-toggle-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-toggle-id');
+          if (id) toggleModuleCard(id);
+        });
+      });
+
+      // Liga eventos de ampliar ilustração SVG
+      container.querySelectorAll('.zoom-trigger').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const key = btn.getAttribute('data-zoom-key');
+          if (key) openZoomModal(key);
+        });
       });
     }
 
-    function filterGuide() {
-      const term = document.getElementById('search-guide').value.trim().toLowerCase();
-      if (!term) {
-        renderGuide(studyModules);
-        return;
-      }
-      const filtered = studyModules.filter(m =>
-        m.title.toLowerCase().includes(term) ||
-        m.summary.toLowerCase().includes(term) ||
-        m.category.toLowerCase().includes(term) ||
-        m.content.toLowerCase().includes(term)
-      );
-      renderGuide(filtered);
-      toggleAllCards(true);
-    }
-
     // =========================================================================
-    // 4. LÓGICA DO QUIZ INTERATIVO (EMBARALHAMENTO, BLOQUEIO E WEB SPEECH)
+    // 8. LÓGICA DO QUIZ INTERATIVO (20 QUESTÕES, EMBARALHAMENTO E BLOQUEIO)
     // =========================================================================
-    let activeQuestions = [];
-    let currentIdx = 0;
-    let scoreCorrect = 0;
-    let scoreWrong = 0;
-    let answeredCurrent = false;
-    let ttsEnabled = false;
-
-    // Algoritmo Fisher-Yates para embaralhamento real
-    function shuffleArray(arr) {
-      const copy = [...arr];
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy;
-    }
-
-    function startQuiz() {
+    function startNewQuizRound() {
       stopSpeech();
-      const selectedTopic = document.getElementById('topic-filter').value;
-      const pool = selectedTopic === 'ALL'
-        ? questionBank
-        : questionBank.filter(q => q.topic === selectedTopic);
 
-      // Embaralha a ordem das questões e também embaralha as alternativas de cada questão
-      activeQuestions = shuffleArray(pool).map(q => {
-        const mappedOptions = q.options.map((text, idx) => ({
-          text,
+      const sourceList = state.selectedTopic === 'ALL'
+        ? questionBank
+        : questionBank.filter(q => q.topic === state.selectedTopic);
+
+      const shuffledQuestions = shuffleArray(sourceList).map(q => {
+        const indexedOptions = q.options.map((optText, idx) => ({
+          text: optText,
           isCorrect: idx === q.answer
         }));
-        const shuffledOptions = shuffleArray(mappedOptions);
         return {
-          ...q,
-          shuffledOptions
+          topic: q.topic,
+          diagramKey: q.diagramKey || null,
+          question: q.question,
+          explanation: q.explanation,
+          shuffledOptions: shuffleArray(indexedOptions)
         };
       });
 
-      currentIdx = 0;
-      scoreCorrect = 0;
-      scoreWrong = 0;
-      answeredCurrent = false;
+      state.quizQuestions = shuffledQuestions;
+      state.currentIndex = 0;
+      state.scoreCorrect = 0;
+      state.scoreWrong = 0;
+      state.isQuestionLocked = false;
+      state.reviewRecords = [];
 
-      document.getElementById('quiz-result').classList.add('hidden');
-      document.getElementById('quiz-card').classList.remove('hidden');
-      updateScoreboard();
-      renderQuestion();
+      const quizCard = document.getElementById('quiz-card');
+      const quizSummary = document.getElementById('quiz-summary');
+      if (quizCard) quizCard.classList.remove('hidden');
+      if (quizSummary) quizSummary.classList.add('hidden');
+
+      renderQuizQuestion();
     }
 
-    function updateScoreboard() {
-      const total = activeQuestions.length;
-      const currentNum = Math.min(currentIdx + 1, total);
-      document.getElementById('quiz-progress-text').textContent = `Questão ${currentNum} de ${total}`;
-      document.getElementById('score-correct').textContent = scoreCorrect;
-      document.getElementById('score-wrong').textContent = scoreWrong;
-      const pct = total > 0 ? ((currentIdx) / total) * 100 : 0;
-      document.getElementById('quiz-progress-bar').style.width = `${Math.max(pct, 4)}%`;
+    function updateQuizHeader() {
+      const total = state.quizQuestions.length;
+      const currentDisplay = Math.min(state.currentIndex + 1, total);
+      const progressPercent = total > 0 ? Math.round((currentDisplay / total) * 100) : 0;
+
+      const progressLabel = document.getElementById('progress-label');
+      const correctLabel = document.getElementById('score-correct-label');
+      const wrongLabel = document.getElementById('score-wrong-label');
+      const progressBar = document.getElementById('progress-bar');
+
+      if (progressLabel) progressLabel.textContent = `Questão ${currentDisplay} de ${total}`;
+      if (correctLabel) correctLabel.textContent = `Acertos: ${state.scoreCorrect}`;
+      if (wrongLabel) wrongLabel.textContent = `Erros: ${state.scoreWrong}`;
+      if (progressBar) progressBar.style.width = `${progressPercent}%`;
     }
 
-    function renderQuestion() {
-      answeredCurrent = false;
-      const q = activeQuestions[currentIdx];
-      updateScoreboard();
+    function renderQuizQuestion() {
+      state.isQuestionLocked = false;
+      updateQuizHeader();
 
-      document.getElementById('question-badge').textContent = q.topic;
-      document.getElementById('question-text').textContent = q.question;
+      const q = state.quizQuestions[state.currentIndex];
+      if (!q) {
+        showQuizSummary();
+        return;
+      }
 
-      const feedbackBox = document.getElementById('feedback-box');
-      feedbackBox.classList.add('hidden');
-      document.getElementById('next-btn-wrapper').classList.add('hidden');
-
-      const letters = ['A', 'B', 'C', 'D'];
+      const badgeEl = document.getElementById('question-badge');
+      const questionEl = document.getElementById('question-text');
       const optionsContainer = document.getElementById('options-container');
+      const feedbackBox = document.getElementById('feedback-box');
+      const nextWrapper = document.getElementById('next-btn-wrapper');
+      const nextBtn = document.getElementById('next-question-btn');
+
+      // Ilustração da questão
+      const illusBox = document.getElementById('quiz-illustration-box');
+      const illusSvg = document.getElementById('quiz-illustration-svg');
+      const illusCaption = document.getElementById('quiz-illustration-caption');
+      const diagram = q.diagramKey ? svgIllustrations[q.diagramKey] : null;
+
+      if (illusBox && illusSvg && illusCaption) {
+        if (diagram) {
+          illusBox.classList.remove('hidden');
+          illusSvg.innerHTML = diagram.svg;
+          illusCaption.textContent = diagram.title;
+        } else {
+          illusBox.classList.add('hidden');
+          illusSvg.innerHTML = '';
+        }
+      }
+
+      if (badgeEl) badgeEl.textContent = q.topic;
+      if (questionEl) questionEl.textContent = q.question;
+      if (feedbackBox) feedbackBox.classList.add('hidden');
+      if (nextWrapper) nextWrapper.classList.add('hidden');
+
+      if (nextBtn) {
+        const isLast = state.currentIndex === state.quizQuestions.length - 1;
+        nextBtn.textContent = isLast ? 'Ver Resultado Final →' : 'Próxima Questão →';
+      }
+
+      if (!optionsContainer) return;
+      const letters = ['A', 'B', 'C', 'D'];
+
       optionsContainer.innerHTML = q.shuffledOptions.map((opt, idx) => `
-        <button type="button" id="opt-btn-${idx}" onclick="selectOption(${idx})"
-          class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border-2 border-slate-200 bg-white hover:border-teal-400 hover:bg-teal-50/30 transition flex items-start gap-3 focus:outline-none">
-          <span id="opt-letter-${idx}" class="w-7 h-7 rounded-lg bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
-            ${letters[idx]}
+        <button type="button" data-option-index="${idx}"
+          class="quiz-option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-teal-50/50 hover:border-teal-300 transition flex items-start gap-3 focus:outline-none">
+          <span class="option-letter w-7 h-7 rounded-lg bg-white border border-slate-300 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+            ${letters[idx] || idx + 1}
           </span>
-          <span class="text-xs sm:text-sm font-medium text-slate-800 leading-snug">${opt.text}</span>
+          <span class="text-xs sm:text-sm font-medium text-slate-800 leading-relaxed">${opt.text}</span>
         </button>
       `).join('');
 
-      if (ttsEnabled) {
-        speakCurrentQuestion();
-      }
-    }
-
-    function selectOption(selectedIndex) {
-      // Bloqueio imediato após selecionar uma resposta
-      if (answeredCurrent) return;
-      answeredCurrent = true;
-
-      const q = activeQuestions[currentIdx];
-      const chosen = q.shuffledOptions[selectedIndex];
-      const isRight = chosen.isCorrect;
-
-      if (isRight) {
-        scoreCorrect++;
-      } else {
-        scoreWrong++;
-      }
-
-      // Atualiza estilos de todos os botões e bloqueia cliques
-      q.shuffledOptions.forEach((opt, idx) => {
-        const btn = document.getElementById(`opt-btn-${idx}`);
-        const letterBadge = document.getElementById(`opt-letter-${idx}`);
-        btn.disabled = true;
-        btn.classList.remove('hover:border-teal-400', 'hover:bg-teal-50/30');
-        btn.classList.add('cursor-default');
-
-        if (opt.isCorrect) {
-          btn.classList.remove('border-slate-200', 'bg-white');
-          btn.classList.add('border-emerald-500', 'bg-emerald-50');
-          letterBadge.classList.remove('bg-slate-100', 'text-slate-700');
-          letterBadge.classList.add('bg-emerald-600', 'text-white');
-        } else if (idx === selectedIndex && !opt.isCorrect) {
-          btn.classList.remove('border-slate-200', 'bg-white');
-          btn.classList.add('border-rose-500', 'bg-rose-50');
-          letterBadge.classList.remove('bg-slate-100', 'text-slate-700');
-          letterBadge.classList.add('bg-rose-600', 'text-white');
-        } else {
-          btn.classList.add('opacity-60');
-        }
+      optionsContainer.querySelectorAll('.quiz-option-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const chosenIdx = Number(btn.getAttribute('data-option-index'));
+          handleOptionSelect(chosenIdx);
+        });
       });
 
-      // Atualiza placar e barra de progresso
-      document.getElementById('score-correct').textContent = scoreCorrect;
-      document.getElementById('score-wrong').textContent = scoreWrong;
-      const pct = ((currentIdx + 1) / activeQuestions.length) * 100;
-      document.getElementById('quiz-progress-bar').style.width = `${pct}%`;
+      if (state.ttsEnabled) {
+        speakText(q.question);
+      }
+    }
 
-      // Exibe feedback explicativo instantâneo
+    function handleOptionSelect(chosenIndex) {
+      // Bloqueia imediatamente após o primeiro clique na questão atual
+      if (state.isQuestionLocked) return;
+      state.isQuestionLocked = true;
+
+      const q = state.quizQuestions[state.currentIndex];
+      if (!q) return;
+
+      const optionsContainer = document.getElementById('options-container');
       const feedbackBox = document.getElementById('feedback-box');
       const feedbackTitle = document.getElementById('feedback-title');
-      const feedbackIcon = document.getElementById('feedback-icon');
-      const feedbackExplanation = document.getElementById('feedback-explanation');
-
-      feedbackBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'bg-rose-50', 'border-rose-200');
-      if (isRight) {
-        feedbackBox.classList.add('bg-emerald-50', 'border-emerald-200');
-        feedbackIcon.textContent = '✅';
-        feedbackTitle.textContent = 'Resposta Correta!';
-        feedbackTitle.className = 'font-bold text-emerald-900';
-      } else {
-        feedbackBox.classList.add('bg-rose-50', 'border-rose-200');
-        feedbackIcon.textContent = '❌';
-        feedbackTitle.textContent = 'Resposta Incorreta — Veja a explicação:';
-        feedbackTitle.className = 'font-bold text-rose-900';
-      }
-      feedbackExplanation.textContent = q.explanation;
-
-      // Atualiza texto do botão avançar
+      const feedbackText = document.getElementById('feedback-text');
       const nextWrapper = document.getElementById('next-btn-wrapper');
-      const nextBtn = nextWrapper.querySelector('button');
-      nextBtn.textContent = currentIdx + 1 < activeQuestions.length
-        ? 'Próxima Questão →'
-        : 'Ver Resultado Final 🏆';
-      nextWrapper.classList.remove('hidden');
 
-      if (ttsEnabled) {
-        speakText(`${isRight ? 'Resposta correta!' : 'Resposta incorreta.'} ${q.explanation}`);
+      const chosenOption = q.shuffledOptions[chosenIndex];
+      const isRight = Boolean(chosenOption && chosenOption.isCorrect);
+      const correctOption = q.shuffledOptions.find(opt => opt.isCorrect);
+
+      if (isRight) {
+        state.scoreCorrect += 1;
+      } else {
+        state.scoreWrong += 1;
+      }
+
+      state.reviewRecords.push({
+        question: q.question,
+        chosenText: chosenOption ? chosenOption.text : '',
+        correctText: correctOption ? correctOption.text : '',
+        isRight: isRight,
+        explanation: q.explanation
+      });
+
+      updateQuizHeader();
+
+      // Destaca visualmente todas as alternativas e desabilita novas escolhas
+      if (optionsContainer) {
+        const allButtons = optionsContainer.querySelectorAll('.quiz-option-btn');
+        allButtons.forEach((btn, idx) => {
+          btn.disabled = true;
+          btn.classList.remove('hover:bg-teal-50/50', 'hover:border-teal-300');
+
+          const optData = q.shuffledOptions[idx];
+          const letterBadge = btn.querySelector('.option-letter');
+
+          if (optData && optData.isCorrect) {
+            btn.className = 'quiz-option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border-2 border-emerald-500 bg-emerald-50 transition flex items-start gap-3 cursor-default';
+            if (letterBadge) {
+              letterBadge.className = 'option-letter w-7 h-7 rounded-lg bg-emerald-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5';
+            }
+          } else if (idx === chosenIndex && !isRight) {
+            btn.className = 'quiz-option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border-2 border-rose-500 bg-rose-50 transition flex items-start gap-3 cursor-default';
+            if (letterBadge) {
+              letterBadge.className = 'option-letter w-7 h-7 rounded-lg bg-rose-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5';
+            }
+          } else {
+            btn.className = 'quiz-option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border border-slate-200 bg-slate-50/60 opacity-65 transition flex items-start gap-3 cursor-default';
+          }
+        });
+      }
+
+      if (feedbackBox && feedbackTitle && feedbackText) {
+        feedbackBox.classList.remove('hidden');
+        if (isRight) {
+          feedbackBox.className = 'rounded-xl p-3.5 sm:p-4 border border-emerald-300 bg-emerald-50/90 text-xs sm:text-sm leading-relaxed animate-fade';
+          feedbackTitle.className = 'font-extrabold mb-1 text-emerald-900';
+          feedbackTitle.textContent = 'Resposta correta!';
+        } else {
+          feedbackBox.className = 'rounded-xl p-3.5 sm:p-4 border border-rose-300 bg-rose-50/90 text-xs sm:text-sm leading-relaxed animate-fade';
+          feedbackTitle.className = 'font-extrabold mb-1 text-rose-900';
+          feedbackTitle.textContent = 'Resposta incorreta.';
+        }
+        feedbackText.textContent = q.explanation;
+      }
+
+      if (nextWrapper) {
+        nextWrapper.classList.remove('hidden');
+      }
+
+      if (state.ttsEnabled) {
+        speakText(q.explanation);
       }
     }
 
-    function nextQuestion() {
+    function goToNextQuestion() {
       stopSpeech();
-      if (currentIdx + 1 < activeQuestions.length) {
-        currentIdx++;
-        renderQuestion();
+      if (state.currentIndex + 1 < state.quizQuestions.length) {
+        state.currentIndex += 1;
+        renderQuizQuestion();
       } else {
-        showFinalResult();
+        showQuizSummary();
       }
     }
 
-    function showFinalResult() {
-      document.getElementById('quiz-card').classList.add('hidden');
-      const resultBox = document.getElementById('quiz-result');
-      resultBox.classList.remove('hidden');
-
-      const total = activeQuestions.length;
-      const percent = Math.round((scoreCorrect / total) * 100);
-
-      document.getElementById('final-correct').textContent = scoreCorrect;
-      document.getElementById('final-wrong').textContent = scoreWrong;
-      document.getElementById('final-percent').textContent = `${percent}%`;
-
-      const emoji = document.getElementById('result-emoji');
-      const subtitle = document.getElementById('result-subtitle');
-
-      if (percent >= 80) {
-        emoji.textContent = '🏆';
-        subtitle.textContent = 'Excelente domínio! Você mandou muito bem nos conteúdos das anotações.';
-      } else if (percent >= 50) {
-        emoji.textContent = '👏';
-        subtitle.textContent = 'Bom trabalho! Revise os pontos que errou no Guia de Estudo e tente novamente.';
-      } else {
-        emoji.textContent = '📚';
-        subtitle.textContent = 'Continue praticando! Use o Guia de Estudo para fixar cada conceito.';
-      }
-
-      if (ttsEnabled) {
-        speakText(`Quiz concluído! Você acertou ${scoreCorrect} de ${total} questões, obtendo ${percent} por cento de aproveitamento.`);
-      }
-    }
-
-    // =========================================================================
-    // 5. NARRAÇÃO OPCIONAL POR VOZ (WEB SPEECH API - PT-BR)
-    // =========================================================================
-    function toggleTTS() {
-      ttsEnabled = !ttsEnabled;
-      const icon = document.getElementById('tts-icon');
-      const label = document.getElementById('tts-label');
-      const btn = document.getElementById('btn-tts');
-
-      if (ttsEnabled) {
-        icon.textContent = '🔊';
-        label.textContent = 'Voz: On';
-        btn.classList.add('border-teal-500', 'bg-teal-50', 'text-teal-800');
-        speakCurrentQuestion();
-      } else {
-        icon.textContent = '🔇';
-        label.textContent = 'Voz: Off';
-        btn.classList.remove('border-teal-500', 'bg-teal-50', 'text-teal-800');
-        stopSpeech();
-      }
-    }
-
-    function speakText(text) {
-      if (!('speechSynthesis' in window)) return;
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = 'pt-BR';
-      utterance.rate = 1.03;
-      window.speechSynthesis.speak(utterance);
-    }
-
-    function speakCurrentQuestion() {
-      const q = activeQuestions[currentIdx];
-      if (!q) return;
-      const letters = ['A', 'B', 'C', 'D'];
-      const optionsText = q.shuffledOptions
-        .map((opt, i) => `Alternativa ${letters[i]}: ${opt.text}`)
-        .join('. ');
-      speakText(`${q.question}. ${optionsText}`);
-    }
-
-    function stopSpeech() {
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-      }
-    }
-
-    // =========================================================================
-    // 6. ALTERNÂNCIA ENTRE ABAS (GUIA DE ESTUDO / QUIZ INTERATIVO)
-    // =========================================================================
-    function switchTab(tab) {
+    function showQuizSummary() {
       stopSpeech();
-      const viewGuia = document.getElementById('view-guia');
-      const viewQuiz = document.getElementById('view-quiz');
-      const btnGuia = document.getElementById('tab-guia');
-      const btnQuiz = document.getElementById('tab-quiz');
+      const quizCard = document.getElementById('quiz-card');
+      const quizSummary = document.getElementById('quiz-summary');
+      const totalEl = document.getElementById('summary-total');
+      const correctEl = document.getElementById('summary-correct');
+      const wrongEl = document.getElementById('summary-wrong');
+      const msgEl = document.getElementById('summary-message');
 
-      if (tab === 'guia') {
-        viewGuia.classList.remove('hidden');
-        viewQuiz.classList.add('hidden');
-        btnGuia.className = 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-teal-700 shadow-sm';
-        btnQuiz.className = 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900';
-      } else {
-        viewGuia.classList.add('hidden');
-        viewQuiz.classList.remove('hidden');
-        btnQuiz.className = 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-teal-700 shadow-sm';
-        btnGuia.className = 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900';
-        if (activeQuestions.length === 0) {
-          startQuiz();
+      if (quizCard) quizCard.classList.add('hidden');
+      if (quizSummary) quizSummary.classList.remove('hidden');
+
+      const total = state.quizQuestions.length;
+      const percent = total > 0 ? Math.round((state.scoreCorrect / total) * 100) : 0;
+
+      if (totalEl) totalEl.textContent = String(total);
+      if (correctEl) correctEl.textContent = String(state.scoreCorrect);
+      if (wrongEl) wrongEl.textContent = String(state.scoreWrong);
+
+      if (msgEl) {
+        if (percent >= 80) {
+          msgEl.textContent = `Excelente desempenho (${percent}% de acertos)! Você dominou muito bem os conteúdos das anotações.`;
+        } else if (percent >= 50) {
+          msgEl.textContent = `Bom trabalho (${percent}% de acertos). Revise os cartões ilustrados dos temas com mais dúvidas e refaça a rodada.`;
+        } else {
+          msgEl.textContent = `Você obteve ${percent}% de acertos. Recomendamos revisar o Guia de Estudo ilustrado e tentar novamente.`;
         }
       }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      const reviewListEl = document.getElementById('summary-review-list');
+      if (reviewListEl) {
+        reviewListEl.innerHTML = `
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Revisão das Questões Respondidas</h4>
+          ${state.reviewRecords.map((rec, i) => `
+            <div class="p-3 rounded-xl border ${rec.isRight ? 'bg-emerald-50/50 border-emerald-200' : 'bg-rose-50/50 border-rose-200'} text-xs space-y-1">
+              <p class="font-bold text-slate-900">${i + 1}. ${rec.question}</p>
+              <p class="${rec.isRight ? 'text-emerald-800 font-semibold' : 'text-rose-800 font-semibold'}">
+                Sua resposta: ${rec.chosenText} (${rec.isRight ? 'Correta' : 'Incorreta'})
+              </p>
+              ${!rec.isRight ? `<p class="text-emerald-800 font-semibold">Resposta correta: ${rec.correctText}</p>` : ''}
+              <p class="text-slate-600 leading-relaxed">${rec.explanation}</p>
+            </div>
+          `).join('')}
+        `;
+      }
     }
 
-    // Inicialização ao carregar a página
+    // =========================================================================
+    // 9. INICIALIZAÇÃO SEGURA NO DOMContentLoaded
+    // =========================================================================
     document.addEventListener('DOMContentLoaded', () => {
       renderGuide();
-      startQuiz();
+
+      const tabGuide = document.getElementById('tab-guide');
+      const tabQuiz = document.getElementById('tab-quiz');
+      if (tabGuide) tabGuide.addEventListener('click', () => switchTab('guide'));
+      if (tabQuiz) tabQuiz.addEventListener('click', () => switchTab('quiz'));
+
+      const searchInput = document.getElementById('search-input');
+      const clearSearchBtn = document.getElementById('clear-search-btn');
+      const expandAllBtn = document.getElementById('expand-all-btn');
+      const collapseAllBtn = document.getElementById('collapse-all-btn');
+
+      document.querySelectorAll('.guide-cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const selectedCat = btn.getAttribute('data-cat-filter') || 'ALL';
+          state.categoryFilter = selectedCat;
+          document.querySelectorAll('.guide-cat-btn').forEach(b => {
+            const active = (b.getAttribute('data-cat-filter') || 'ALL') === selectedCat;
+            b.className = active
+              ? 'guide-cat-btn px-2.5 py-1 rounded-lg bg-teal-600 text-white font-semibold transition'
+              : 'guide-cat-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold transition';
+          });
+          renderGuide();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          state.searchQuery = e.target.value || '';
+          renderGuide();
+        });
+      }
+
+      if (clearSearchBtn && searchInput) {
+        clearSearchBtn.addEventListener('click', () => {
+          state.searchQuery = '';
+          searchInput.value = '';
+          renderGuide();
+        });
+      }
+
+      if (expandAllBtn) expandAllBtn.addEventListener('click', expandAllModules);
+      if (collapseAllBtn) collapseAllBtn.addEventListener('click', collapseAllModules);
+
+      const topicSelect = document.getElementById('quiz-topic-filter');
+      if (topicSelect) {
+        topicSelect.addEventListener('change', (e) => {
+          state.selectedTopic = e.target.value || 'ALL';
+          startNewQuizRound();
+        });
+      }
+
+      const ttsToggleBtn = document.getElementById('tts-toggle-btn');
+      if (ttsToggleBtn) {
+        ttsToggleBtn.addEventListener('click', () => {
+          state.ttsEnabled = !state.ttsEnabled;
+          ttsToggleBtn.textContent = state.ttsEnabled ? 'Leitura: ON' : 'Leitura: OFF';
+          if (!state.ttsEnabled) {
+            stopSpeech();
+          } else {
+            const currentQ = state.quizQuestions[state.currentIndex];
+            if (currentQ) speakText(currentQ.question);
+          }
+        });
+      }
+
+      const speakQuestionBtn = document.getElementById('speak-question-btn');
+      if (speakQuestionBtn) {
+        speakQuestionBtn.addEventListener('click', () => {
+          const currentQ = state.quizQuestions[state.currentIndex];
+          if (currentQ) speakText(currentQ.question);
+        });
+      }
+
+      const quizZoomBtn = document.getElementById('quiz-zoom-btn');
+      if (quizZoomBtn) {
+        quizZoomBtn.addEventListener('click', () => {
+          const currentQ = state.quizQuestions[state.currentIndex];
+          if (currentQ && currentQ.diagramKey) {
+            openZoomModal(currentQ.diagramKey);
+          }
+        });
+      }
+
+      const nextQuestionBtn = document.getElementById('next-question-btn');
+      if (nextQuestionBtn) nextQuestionBtn.addEventListener('click', goToNextQuestion);
+
+      const restartQuizBtn = document.getElementById('restart-quiz-btn');
+      if (restartQuizBtn) restartQuizBtn.addEventListener('click', startNewQuizRound);
+
+      const backToGuideBtn = document.getElementById('back-to-guide-btn');
+      if (backToGuideBtn) backToGuideBtn.addEventListener('click', () => switchTab('guide'));
+
+      const closeZoomBtn = document.getElementById('close-zoom-btn');
+      const zoomModal = document.getElementById('zoom-modal');
+      if (closeZoomBtn) closeZoomBtn.addEventListener('click', closeZoomModal);
+      if (zoomModal) {
+        zoomModal.addEventListener('click', (e) => {
+          if (e.target === zoomModal) {
+            closeZoomModal();
+          }
+        });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeZoomModal();
+        }
+      });
     });
   </script>
 </body>
